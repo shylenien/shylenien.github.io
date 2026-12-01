@@ -66,9 +66,90 @@ const LOVE_QUOTES = [
   "Mãi bên nhau em nhé, cô gái đáng yêu của anh 💌"
 ];
 
+const LOVE_I18N = {
+  vi: {
+    subtitle: "Mỗi ngày bên em đều là một ngày hạnh phúc 💕",
+    daysText: "NGÀY YÊU",
+    hours: "Giờ",
+    minutes: "Phút",
+    seconds: "Giây",
+    since: "Bắt đầu từ",
+    milestones: "CỘT MỐC TIẾP THEO",
+    msAnni: "💍 Kỷ niệm",
+    msBday: "🎂 Sinh nhật Em",
+    msRound: "💖 Cột mốc ngày",
+    daysLeft: "ngày nữa",
+    nowPlaying: "Đang phát",
+    audioTip: "💡 Chạm bất kỳ đâu trên màn hình để bật nhạc lãng mạn",
+    dayMode: "Chế độ Ngày",
+    nightMode: "Đêm Lãng Mạn",
+    anniLabel: (y) => `Tròn ${y} năm`,
+    bdayLabel: (d, m) => `${String(d).padStart(2, "0")} Thg ${String(m).padStart(2, "0")}`,
+    roundLabel: (n) => `${n.toLocaleString()} ngày yêu`
+  },
+  en: {
+    subtitle: "Every day with you is a happy day 💕",
+    daysText: "DAYS IN LOVE",
+    hours: "Hours",
+    minutes: "Minutes",
+    seconds: "Seconds",
+    since: "Together since",
+    milestones: "NEXT MILESTONES",
+    msAnni: "💍 Anniversary",
+    msBday: "🎂 Her Birthday",
+    msRound: "💖 Day Milestone",
+    daysLeft: "days left",
+    nowPlaying: "Now playing",
+    audioTip: "💡 Tap anywhere on the screen to play romantic music",
+    dayMode: "Day Mode",
+    nightMode: "Romantic Night",
+    anniLabel: (y) => `${y} Year${y > 1 ? "s" : ""}`,
+    bdayLabel: (d, m) => `${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m - 1]} ${String(d).padStart(2, "0")}`,
+    roundLabel: (n) => `${n.toLocaleString()} days`
+  }
+};
+
+const LOVE_QUOTES_EN = [
+  "Meeting you is the luckiest and most wonderful part of my youth 💕",
+  "Thank you for coming into my life and making my world shine brighter ✨",
+  "Love is not just looking at each other, it's looking together in the same direction 🌸",
+  "With every passing day, I find myself loving you even more than yesterday 💖",
+  "On this journey, I only want to walk with you all the way to the end 🌿",
+  "With you, even the simplest moments turn into overflowing happiness 💫",
+  "With you by my side, even the storms outside feel gentle 🌈",
+  "I can't promise to give you the whole world, but I promise my whole world is yours ❤",
+  "Thank you for always understanding, forgiving, and warming my heart 🧸",
+  "Stay with me forever, my lovely girl 💌"
+];
+
+let currentLang = localStorage.getItem("shylenien-lang") || "vi";
+
+function getActiveQuotes() {
+  return currentLang === "en" ? LOVE_QUOTES_EN : LOVE_QUOTES;
+}
+
+function applyLoveLanguage() {
+  const t = LOVE_I18N[currentLang] || LOVE_I18N.vi;
+  document.documentElement.lang = currentLang;
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const k = el.getAttribute("data-i18n");
+    if (t[k]) el.textContent = t[k];
+  });
+  const langBtn = document.getElementById("lang-toggle");
+  if (langBtn) langBtn.textContent = currentLang === "vi" ? "🌐 VI" : "🌐 EN";
+
+  const themeText = document.getElementById("theme-text");
+  if (themeText) {
+    const isNight = document.body.classList.contains("night-mode");
+    themeText.textContent = isNight ? t.dayMode : t.nightMode;
+  }
+  initMilestones();
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initCoupleInfo();
   initThemeToggle();
+  initLanguageToggle();
   initClock();
   initQuotes();
   initMilestones();
@@ -76,7 +157,24 @@ document.addEventListener("DOMContentLoaded", () => {
   initHeartCanvas();
   initInteractiveHeart();
   initCopyrightYear();
+  applyLoveLanguage();
 });
+
+function initLanguageToggle() {
+  const langBtn = document.getElementById("lang-toggle");
+  if (!langBtn) return;
+  langBtn.addEventListener("click", () => {
+    currentLang = currentLang === "vi" ? "en" : "vi";
+    localStorage.setItem("shylenien-lang", currentLang);
+    applyLoveLanguage();
+    const quoteText = document.getElementById("quote-text");
+    const quotes = getActiveQuotes();
+    if (quoteText && quotes.length) {
+      const idx = Number(quoteText.dataset.quoteIdx || 0) % quotes.length;
+      quoteText.textContent = quotes[idx];
+    }
+  });
+}
 
 /* ==========================================================
    1. CHẾ ĐỘ ĐÊM LÃNG MẠN (NIGHT STARRY MODE)
@@ -93,16 +191,17 @@ function initThemeToggle() {
 
   if (savedTheme === "night" || (!savedTheme && isNightDefault)) {
     document.body.classList.add("night-mode");
-    if (themeText) themeText.textContent = "Chế độ Ngày";
+    if (themeText) themeText.textContent = (LOVE_I18N[currentLang] || LOVE_I18N.vi).dayMode;
   } else {
     document.body.classList.remove("night-mode");
-    if (themeText) themeText.textContent = "Đêm Lãng Mạn";
+    if (themeText) themeText.textContent = (LOVE_I18N[currentLang] || LOVE_I18N.vi).nightMode;
   }
 
   themeToggleBtn.addEventListener("click", () => {
     const isNight = document.body.classList.toggle("night-mode");
+    const t = LOVE_I18N[currentLang] || LOVE_I18N.vi;
     if (themeText) {
-      themeText.textContent = isNight ? "Chế độ Ngày" : "Đêm Lãng Mạn";
+      themeText.textContent = isNight ? t.dayMode : t.nightMode;
     }
     localStorage.setItem("love_theme", isNight ? "night" : "day");
   });
@@ -591,24 +690,27 @@ function initQuotes() {
   if (!quoteText || !LOVE_QUOTES.length) return;
 
   let currentQuoteIndex = Math.floor(Math.random() * LOVE_QUOTES.length);
-  quoteText.textContent = LOVE_QUOTES[currentQuoteIndex];
+  quoteText.dataset.quoteIdx = String(currentQuoteIndex);
+  quoteText.textContent = getActiveQuotes()[currentQuoteIndex];
 
   let quoteInterval = null;
 
   function showNextQuote() {
+    const quotes = getActiveQuotes();
     let nextIndex;
     do {
-      nextIndex = Math.floor(Math.random() * LOVE_QUOTES.length);
-    } while (nextIndex === currentQuoteIndex && LOVE_QUOTES.length > 1);
+      nextIndex = Math.floor(Math.random() * quotes.length);
+    } while (nextIndex === currentQuoteIndex && quotes.length > 1);
 
     currentQuoteIndex = nextIndex;
+    quoteText.dataset.quoteIdx = String(currentQuoteIndex);
 
     // Hiệu ứng fade-out rồi đổi chữ và fade-in
     quoteText.classList.add("quote-fade");
     if (btnNextQuote) btnNextQuote.classList.add("spin");
 
     setTimeout(() => {
-      quoteText.textContent = LOVE_QUOTES[currentQuoteIndex];
+      quoteText.textContent = getActiveQuotes()[currentQuoteIndex];
       quoteText.classList.remove("quote-fade");
     }, 320);
 
@@ -705,7 +807,8 @@ function initMilestones() {
     const yearsCount = targetAnniYear - anniDate.getFullYear();
     const daysLeftAnni = Math.max(0, Math.ceil((targetAnni - now) / 86400000));
 
-    msAnniName.textContent = `Tròn ${yearsCount} năm`;
+    const t = LOVE_I18N[currentLang] || LOVE_I18N.vi;
+    msAnniName.textContent = t.anniLabel(yearsCount);
     msAnniDays.textContent = daysLeftAnni;
   }
 
@@ -725,7 +828,8 @@ function initMilestones() {
     const targetBday = new Date(targetBdayYear, gMonth, gDay, 0, 0, 0);
     const daysLeftBday = Math.max(0, Math.ceil((targetBday - now) / 86400000));
 
-    msBdayName.textContent = `${String(gDay).padStart(2, "0")} Thg ${String(gMonth + 1).padStart(2, "0")}`;
+    const t = LOVE_I18N[currentLang] || LOVE_I18N.vi;
+    msBdayName.textContent = t.bdayLabel(gDay, gMonth + 1);
     msBdayDays.textContent = daysLeftBday;
   }
 
@@ -742,7 +846,8 @@ function initMilestones() {
     }
 
     const daysLeftRound = Math.max(0, nextRound - currentTotalDays);
-    msRoundName.textContent = `${nextRound.toLocaleString()} ngày yêu`;
+    const t = LOVE_I18N[currentLang] || LOVE_I18N.vi;
+    msRoundName.textContent = t.roundLabel(nextRound);
     msRoundDays.textContent = daysLeftRound;
   }
 }
