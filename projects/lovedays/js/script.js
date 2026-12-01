@@ -16,14 +16,14 @@ const CONFIG = {
   boy: {
     name: "Nguyễn Minh Khôi",
     birthday: "2000-05-14", // Định dạng: YYYY-MM-DD
-    avatar: "img/avatar-boy.svg"
+    avatar: "assets/img/avatar-boy.svg"
   },
 
   // Thông tin cô gái (Dễ dàng thay đổi bất cứ khi nào)
   girl: {
     name: "Trần Khánh Linh",
     birthday: "2002-11-20", // Định dạng: YYYY-MM-DD
-    avatar: "img/avatar-girl.svg"
+    avatar: "assets/img/avatar-girl.svg"
   },
 
   // Ngày bắt đầu kỷ niệm tình yêu
@@ -280,7 +280,7 @@ function initMusicPlayer() {
 
   function loadTrack(index) {
     const track = PLAYLIST[index];
-    audio.src = `music/${track.file}`;
+    audio.src = `assets/audio/${track.file}`;
     if (songTitleEl) {
       songTitleEl.textContent = `${track.title} - ${track.artist}`;
     }
