@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="New Year Countdown with an interactive fireworks display over Hanoi by night."
+    />
+    <title>New Year Countdown Fireworks</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
+    <link rel="apple-touch-icon" href="./assets/icons/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/app.css" />
+    <script src="./js/fireworks.js" defer></script>
+    <script src="./js/app.js" defer></script>
+  </head>
+
+  <body>
+    <a
+      href="../index.html"
+      style="position:fixed;top:14px;left:16px;z-index:20;font-size:0.82rem;color:rgba(255,255,255,0.75);text-decoration:none;background:rgba(0,0,0,0.35);padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.18);backdrop-filter:blur(6px);"
+    >&larr; Projects</a>
+    <span
+      style="position:fixed;top:14px;right:16px;z-index:20;font-size:0.75rem;color:rgba(255,255,255,0.62);background:rgba(0,0,0,0.28);padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.12);backdrop-filter:blur(6px);"
+    >&copy; 2026 shylenien. All rights reserved.</span>
+    <main class="content-wrapper">
+      <img
+        src="./assets/icons/logo.svg"
+        alt="New Year Fireworks Logo"
+        class="brand-logo"
+        width="84"
+        height="84"
+      />
+      <p class="header" id="countdown-header">Countdown to new year</p>
+      <h1 class="year" id="new-year">0000</h1>
+      <div class="timer" role="timer" aria-label="New Year Countdown">
+        <div class="timer-box">
+          <div class="timer-box__count">
+            <span id="days">00</span>
+          </div>
+          <div class="timer-box__text">Days</div>
+        </div>
+        <div class="timer-box">
+          <div class="timer-box__count">
+            <span id="hours">00</span>
+          </div>
+          <div class="timer-box__text">Hours</div>
+        </div>
+        <div class="timer-box">
+          <div class="timer-box__count">
+            <span id="minutes">00</span>
+          </div>
+          <div class="timer-box__text">Minutes</div>
+        </div>
+        <div class="timer-box">
+          <div class="timer-box__count">
+            <span id="seconds">00</span>
+          </div>
+          <div class="timer-box__text">Seconds</div>
+        </div>
+      </div>
+      <div class="year-progress" aria-label="Current year progress">
+        <div class="year-progress__track">
+          <div class="year-progress__fill" id="year-progress-fill"></div>
+        </div>
+        <p class="year-progress__label" id="year-progress-label">0.00% complete</p>
+      </div>
+    </main>
+
+    <div
+      class="fireworks-container"
+      style="background-image: url(./assets/images/hanoi-by-night.jpg)"
+      aria-hidden="true"
+    ></div>
+
+    <audio id="bg-music" loop preload="metadata" src="./assets/audio/happy_new_year.mp3"></audio>
+
+    <div class="controls">
+      <span class="hint-text">Click sky to launch</span>
+      <button
+        type="button"
+        class="control-btn"
+        id="toggle-music"
+        aria-pressed="false"
+        title="Toggle background music (B)"
+      >
+        Music: Off
+      </button>
+      <button
+        type="button"
+        class="control-btn"
+        id="toggle-sound"
+        aria-pressed="false"
+        title="Toggle fireworks sound (M)"
+      >
+        Sound: Off
+      </button>
+      <button
+        type="button"
+        class="control-btn"
+        id="preview-celebration"
+        aria-pressed="false"
+        title="Preview midnight celebration"
+      >
+        Preview Midnight
+      </button>
+      <button
+        type="button"
+        class="control-btn"
+        id="toggle-fireworks"
+        aria-pressed="true"
+        title="Pause or play fireworks (Space)"
+      >
+        Pause Fireworks
+      </button>
+      <button
+        type="button"
+        class="control-btn"
+        id="toggle-fullscreen"
+        aria-pressed="false"
+        title="Toggle fullscreen (F)"
+      >
+        Fullscreen
+      </button>
+    </div>
+  </body>
+</html>

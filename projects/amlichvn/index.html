@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Âm Lịch Việt Nam</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/jquery.amlich.css">
+</head>
+
+<body class="al-body">
+  <main class="al-app" role="application" aria-label="Âm Lịch Việt Nam">
+    <header class="al-header">
+      <div class="al-brand">
+        <img src="assets/logo.svg" alt="Logo Âm Lịch Việt Nam" class="al-logo">
+        <div>
+          <h1>Âm Lịch Việt Nam</h1>
+          <div id="al-today-banner" class="al-today-banner"></div>
+        </div>
+      </div>
+      <div class="al-header-actions">
+        <a href="../index.html" class="al-btn" style="text-decoration:none;">&larr; Projects</a>
+        <button type="button" id="al-go-today" class="al-btn al-btn-primary" title="Phím tắt: T">Hôm nay</button>
+        <button type="button" id="al-theme-toggle" class="al-btn" aria-label="Chuyển giao diện Sáng/Tối">🌙 Tối</button>
+      </div>
+    </header>
+
+    <nav class="al-tabs" role="tablist" aria-label="Chế độ xem">
+      <button type="button" class="al-tab is-active" role="tab" aria-selected="true" data-tab="month">Lịch tháng</button>
+      <button type="button" class="al-tab" role="tab" aria-selected="false" data-tab="year">Lịch năm</button>
+      <button type="button" class="al-tab" role="tab" aria-selected="false" data-tab="convert">Đổi ngày</button>
+      <button type="button" class="al-tab" role="tab" aria-selected="false" data-tab="holidays">Ngày lễ &amp; Nhắc việc</button>
+    </nav>
+
+    <!-- Tab 1: Lịch tháng + Tờ lịch ngày -->
+    <section id="panel-month" class="al-panel is-active" role="tabpanel">
+      <div class="al-split">
+        <article id="al-day-card" class="al-card" aria-live="polite"></article>
+        <section class="al-card">
+          <div class="al-month-toolbar">
+            <div class="al-nav-group">
+              <button type="button" id="al-prev-year" class="al-icon-btn" title="Năm trước" aria-label="Năm trước">&laquo;</button>
+              <button type="button" id="al-prev-month" class="al-icon-btn" title="Tháng trước" aria-label="Tháng trước">&lsaquo;</button>
+            </div>
+            <div class="al-picker">
+              <select id="al-pick-month" class="al-picker-select" aria-label="Chọn tháng"></select>
+              <input type="number" id="al-pick-year" class="al-picker-year" aria-label="Nhập năm">
+            </div>
+            <div class="al-nav-group">
+              <button type="button" id="al-next-month" class="al-icon-btn" title="Tháng sau" aria-label="Tháng sau">&rsaquo;</button>
+              <button type="button" id="al-next-year" class="al-icon-btn" title="Năm sau" aria-label="Năm sau">&raquo;</button>
+            </div>
+          </div>
+          <div id="al-weekdays" class="al-weekdays"></div>
+          <div id="al-days-grid" class="al-days-grid"></div>
+          <div class="al-legend">
+            <span class="al-legend-item"><span class="al-swatch" style="background:var(--al-today-bg)"></span> Hôm nay</span>
+            <span class="al-legend-item"><span class="al-swatch" style="background:var(--al-tet-bg)"></span> Tết</span>
+            <span class="al-legend-item"><span class="al-swatch" style="background:var(--al-leam-bg)"></span> Lễ Âm</span>
+            <span class="al-legend-item"><span class="al-swatch" style="background:var(--al-leduong-bg)"></span> Lễ Dương</span>
+            <span class="al-legend-item"><span class="al-cell-dot"></span> Mùng 1 / Rằm</span>
+            <span class="al-legend-item"><span class="al-cell-note-dot"></span> Nhắc việc</span>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Tab 2: Lịch năm -->
+    <section id="panel-year" class="al-panel" role="tabpanel">
+      <div class="al-card">
+        <div class="al-year-toolbar">
+          <div class="al-nav-group">
+            <button type="button" id="al-year-prev" class="al-icon-btn" aria-label="Năm trước">&laquo;</button>
+            <span id="al-year-heading" class="al-year-heading"></span>
+            <button type="button" id="al-year-next" class="al-icon-btn" aria-label="Năm sau">&raquo;</button>
+          </div>
+          <div class="al-year-input-wrap">
+            <input type="number" id="al-year-input" class="al-input" style="width:90px" aria-label="Nhập năm">
+            <button type="button" id="al-year-jump" class="al-btn">Xem năm</button>
+          </div>
+        </div>
+        <div id="al-year-months" class="al-year-months"></div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Đổi ngày Dương <-> Âm -->
+    <section id="panel-convert" class="al-panel" role="tabpanel">
+      <div class="al-converter-grid">
+        <div class="al-card al-converter-box">
+          <h2>Dương lịch &rarr; Âm lịch</h2>
+          <div class="al-form-row">
+            <label class="al-field">Ngày <input type="number" id="c-s-day" class="al-input" min="1" max="31"></label>
+            <label class="al-field">Tháng <input type="number" id="c-s-month" class="al-input" min="1" max="12"></label>
+            <label class="al-field">Năm <input type="number" id="c-s-year" class="al-input"></label>
+          </div>
+          <button type="button" id="c-s-btn" class="al-btn al-btn-primary">Đổi sang Âm lịch</button>
+          <div id="c-s-result" class="al-convert-result"></div>
+        </div>
+
+        <div class="al-card al-converter-box">
+          <h2>Âm lịch &rarr; Dương lịch</h2>
+          <div class="al-form-row">
+            <label class="al-field">Ngày ÂL <input type="number" id="c-l-day" class="al-input" min="1" max="30"></label>
+            <label class="al-field">Tháng ÂL <input type="number" id="c-l-month" class="al-input" min="1" max="12"></label>
+            <label class="al-field">Năm ÂL <input type="number" id="c-l-year" class="al-input"></label>
+          </div>
+          <div class="al-form-row">
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;cursor:pointer">
+              <input type="checkbox" id="c-l-leap"> Tháng nhuận
+            </label>
+          </div>
+          <button type="button" id="c-l-btn" class="al-btn al-btn-primary">Đổi sang Dương lịch</button>
+          <div id="c-l-result" class="al-convert-result"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 4: Ngày lễ & Nhắc việc -->
+    <section id="panel-holidays" class="al-panel" role="tabpanel">
+      <div class="al-card" id="al-my-notes-card" style="margin-bottom:18px">
+        <div class="al-month-toolbar" style="flex-wrap:wrap">
+          <div class="al-month-title">Nhắc việc cá nhân đã lưu</div>
+          <div class="al-nav-group">
+            <button type="button" id="al-export-notes" class="al-btn al-btn-sm">Xuất JSON</button>
+            <button type="button" id="al-import-notes" class="al-btn al-btn-sm">Nhập JSON</button>
+            <input type="file" id="al-import-file" accept=".json,application/json" hidden>
+          </div>
+        </div>
+        <div id="al-backup-status" class="al-backup-status" style="display:none"></div>
+        <div id="al-my-notes-list" class="al-holidays-list"></div>
+      </div>
+
+      <div class="al-card">
+        <div class="al-month-toolbar">
+          <div class="al-month-title">Các ngày lễ &amp; sự kiện sắp tới (từ hôm nay)</div>
+        </div>
+        <div id="al-holidays-list" class="al-holidays-list"></div>
+      </div>
+    </section>
+
+    <footer class="al-footer">
+      <span id="al-copyright">&copy; 2026 shylenien. All rights reserved.</span>
+    </footer>
+  </main>
+
+  <script src="js/jquery.amlich.min.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var TZ = 7;
+      var NOTES_KEY = 'amlich-notes-v1';
+      var now = new Date();
+      var today = { day: now.getDate(), month: now.getMonth() + 1, year: now.getFullYear() };
+
+      var state = {
+        activeTab: 'month',
+        viewMonth: today.month,
+        viewYear: today.year,
+        yearViewYear: today.year,
+        renderedYear: null,
+        selected: { day: today.day, month: today.month, year: today.year }
+      };
+
+      function esc(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // ---- Personal Notes / Reminders (localStorage) ----
+      function loadNotes() {
+        try {
+          var raw = localStorage.getItem(NOTES_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        try {
+          localStorage.setItem(NOTES_KEY, JSON.stringify(notes));
+        } catch (e) {}
+      }
+
+      var notesCache = loadNotes();
+
+      function getNotesForDay(sDay, sMonth, sYear, lunar) {
+        return notesCache.filter(function (n) {
+          if (n.mode === 'lunar') {
+            var leapMatch = (n.leap ? 1 : 0) === lunar.leap;
+            if (n.repeatYearly) {
+              return n.day === lunar.day && n.month === lunar.month && leapMatch;
+            }
+            return n.day === lunar.day && n.month === lunar.month && n.year === lunar.year && leapMatch;
+          }
+          if (n.repeatYearly) {
+            return n.day === sDay && n.month === sMonth;
+          }
+          return n.day === sDay && n.month === sMonth && n.year === sYear;
+        });
+      }
+
+      function addNote(note) {
+        notesCache.push(note);
+        saveNotes(notesCache);
+        renderDayCard();
+        renderMonthGrid();
+        if (state.activeTab === 'holidays') renderHolidays();
+      }
+
+      function deleteNote(id) {
+        notesCache = notesCache.filter(function (n) { return n.id !== id; });
+        saveNotes(notesCache);
+        renderDayCard();
+        renderMonthGrid();
+        if (state.activeTab === 'holidays') renderHolidays();
+      }
+
+      // ---- URL Hash Sync ----
+      function pad2(n) { return n < 10 ? '0' + n : String(n); }
+
+      function syncHash() {
+        var s = state.selected;
+        var hash = '#date=' + s.year + '-' + pad2(s.month) + '-' + pad2(s.day) + '&tab=' + state.activeTab;
+        if (window.location.hash !== hash && window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', hash);
+        }
+      }
+
+      function restoreFromHash() {
+        var h = window.location.hash;
+        if (!h || h.length < 2) return;
+        var params = {};
+        h.slice(1).split('&').forEach(function (pair) {
+          var kv = pair.split('=');
+          if (kv.length === 2) params[kv[0]] = decodeURIComponent(kv[1]);
+        });
+        if (params.date && /^\d{1,4}-\d{1,2}-\d{1,2}$/.test(params.date)) {
+          var parts = params.date.split('-');
+          var y = parseInt(parts[0], 10);
+          var m = parseInt(parts[1], 10);
+          var d = parseInt(parts[2], 10);
+          if (m >= 1 && m <= 12 && d >= 1 && d <= 31) {
+            state.selected = { day: d, month: m, year: y };
+            state.viewMonth = m;
+            state.viewYear = y;
+            state.yearViewYear = y;
+          }
+        }
+        if (params.tab && ['month', 'year', 'convert', 'holidays'].indexOf(params.tab) !== -1) {
+          state.activeTab = params.tab;
+        }
+      }
+
+      // ---- Theme (Light / Dark) ----
+      var themeBtn = document.getElementById('al-theme-toggle');
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        themeBtn.textContent = theme === 'dark' ? '☀️ Sáng' : '🌙 Tối';
+        try { localStorage.setItem('amlich-theme', theme); } catch (e) {}
+      }
+      var savedTheme = null;
+      try { savedTheme = localStorage.getItem('amlich-theme'); } catch (e) {}
+      if (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        savedTheme = 'dark';
+      }
+      applyTheme(savedTheme || 'light');
+      themeBtn.addEventListener('click', function () {
+        var cur = document.documentElement.getAttribute('data-theme');
+        applyTheme(cur === 'dark' ? 'light' : 'dark');
+      });
+
+      // ---- Tabs ----
+      var tabs = document.querySelectorAll('.al-tab');
+      function switchTab(name, skipHash) {
+        state.activeTab = name;
+        tabs.forEach(function (btn) {
+          var active = btn.getAttribute('data-tab') === name;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        document.querySelectorAll('.al-panel').forEach(function (panel) {
+          panel.classList.toggle('is-active', panel.id === 'panel-' + name);
+        });
+        if (name === 'year') renderYearView();
+        if (name === 'holidays') renderHolidays();
+        if (!skipHash) syncHash();
+      }
+      tabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchTab(btn.getAttribute('data-tab'));
+        });
+      });
+
+      // ---- Header Today Banner ----
+      document.getElementById('al-today-banner').textContent = 'Hôm nay: ' + AmLich.getTodayString(TZ);
+
+      // ---- Quick Month/Year Picker ----
+      var pickMonthEl = document.getElementById('al-pick-month');
+      var pickYearEl = document.getElementById('al-pick-year');
+      (function initPicker() {
+        var opts = '';
+        for (var m = 1; m <= 12; m++) {
+          opts += '<option value="' + m + '">Tháng ' + m + '</option>';
+        }
+        pickMonthEl.innerHTML = opts;
+        pickMonthEl.addEventListener('change', function () {
+          state.viewMonth = parseInt(pickMonthEl.value, 10);
+          renderMonthGrid();
+        });
+        pickYearEl.addEventListener('change', function () {
+          var y = parseInt(pickYearEl.value, 10);
+          if (!isNaN(y)) {
+            state.viewYear = y;
+            renderMonthGrid();
+          }
+        });
+      })();
+
+      // ---- Day Detail Card ----
+      function renderDayCard() {
+        var s = state.selected;
+        var lunar = AmLich.getLunarDate(s.day, s.month, s.year, TZ);
+        var info = AmLich.buildDayInfo(lunar, s.day, s.month, s.year, TZ);
+        var leapText = lunar.leap === 1 ? ' (N)' : '';
+        var dayNotes = getNotesForDay(s.day, s.month, s.year, lunar);
+
+        var html = '';
+        html += '<div class="al-day-card-head"><span>Tháng ' + s.month + ' / ' + s.year + '</span><span>Âm Lịch</span></div>';
+        html += '<div class="al-day-hero">';
+        html += '  <div class="al-day-solar-num">' + s.day + '</div>';
+        html += '  <div class="al-day-dow">' + esc(info.dayOfWeek) + '</div>';
+        if (info.holiday) {
+          html += '  <div class="al-day-holiday-badge">' + esc(info.holiday) + '</div>';
+        }
+        html += '</div>';
+        html += '<div class="al-day-body">';
+        html += '  <div class="al-lunar-box">';
+        html += '    <div class="al-lunar-month">Tháng ' + esc(AmLich.THANG[lunar.month - 1]) + leapText + '</div>';
+        html += '    <div class="al-lunar-num">' + lunar.day + '</div>';
+        html += '    <div class="al-lunar-year">' + esc(info.canChi.year) + '</div>';
+        html += '  </div>';
+        html += '  <div class="al-canchi-list">';
+        html += '    <div>Ngày: <strong>' + esc(info.canChi.day) + '</strong></div>';
+        html += '    <div>Tháng: <strong>' + esc(info.canChi.month) + '</strong></div>';
+        html += '    <div>Giờ đầu: <strong>' + esc(info.gioDau) + '</strong></div>';
+        html += '    <div>Tiết: <strong>' + esc(info.tietKhi) + '</strong></div>';
+        html += '    <div>Phật lịch: <strong>' + info.phatLich + '</strong></div>';
+        html += '  </div>';
+        html += '</div>';
+        html += '<div class="al-hoangdao-box"><strong>Giờ hoàng đạo</strong>' + esc(info.gioHoangDao) + '</div>';
+
+        // Personal reminders section
+        html += '<div class="al-notes-section">';
+        html += '  <div class="al-notes-header"><span>Nhắc việc ngày này (' + dayNotes.length + ')</span></div>';
+        if (dayNotes.length) {
+          html += '<div class="al-note-list">';
+          for (var i = 0; i < dayNotes.length; i++) {
+            var n = dayNotes[i];
+            var tag = (n.mode === 'lunar' ? 'ÂL' : 'DL') + (n.repeatYearly ? ' · Hằng năm' : '');
+            html += '<div class="al-note-item">';
+            html += '  <span><span class="al-note-tag">' + tag + '</span>' + esc(n.title) + '</span>';
+            html += '  <button type="button" class="al-note-del" data-del-note="' + esc(n.id) + '" aria-label="Xóa nhắc việc">&times;</button>';
+            html += '</div>';
+          }
+          html += '</div>';
+        }
+        html += '  <form id="al-note-form" class="al-note-form">';
+        html += '    <input type="text" id="al-note-input" class="al-input" placeholder="Thêm ghi chú / ngày giỗ..." maxlength="120" required>';
+        html += '    <div class="al-note-form-opts">';
+        html += '      <label><input type="radio" name="noteMode" value="lunar" checked> Theo Âm lịch</label>';
+        html += '      <label><input type="radio" name="noteMode" value="solar"> Theo Dương lịch</label>';
+        html += '      <label><input type="checkbox" id="al-note-repeat" checked> Lặp hằng năm</label>';
+        html += '      <button type="submit" class="al-btn al-btn-primary al-btn-sm">Lưu</button>';
+        html += '    </div>';
+        html += '  </form>';
+        html += '</div>';
+
+        var card = document.getElementById('al-day-card');
+        card.innerHTML = html;
+
+        card.querySelectorAll('[data-del-note]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            deleteNote(btn.getAttribute('data-del-note'));
+          });
+        });
+
+        var form = document.getElementById('al-note-form');
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var input = document.getElementById('al-note-input');
+          var title = input.value.trim();
+          if (!title) return;
+          var modeEl = form.querySelector('input[name="noteMode"]:checked');
+          var mode = modeEl ? modeEl.value : 'lunar';
+          var repeat = document.getElementById('al-note-repeat').checked;
+          addNote({
+            id: String(Date.now()) + '-' + Math.random().toString(36).slice(2, 6),
+            title: title,
+            mode: mode,
+            day: mode === 'lunar' ? lunar.day : s.day,
+            month: mode === 'lunar' ? lunar.month : s.month,
+            year: mode === 'lunar' ? lunar.year : s.year,
+            leap: mode === 'lunar' ? lunar.leap : 0,
+            repeatYearly: repeat
+          });
+        });
+      }
+
+      // ---- Month Grid ----
+      function renderWeekdays() {
+        var html = '';
+        for (var i = 0; i < 7; i++) {
+          var cls = 'al-weekday' + (i === 0 ? ' is-sun' : i === 6 ? ' is-sat' : '');
+          html += '<div class="' + cls + '">' + AmLich.DAYNAMES[i] + '</div>';
+        }
+        document.getElementById('al-weekdays').innerHTML = html;
+      }
+
+      function renderMonthGrid() {
+        var mm = state.viewMonth;
+        var yy = state.viewYear;
+        pickMonthEl.value = String(mm);
+        pickYearEl.value = String(yy);
+
+        var days = AmLich.getMonth(mm, yy, TZ);
+        var emptyStart = (days[0].jd + 1) % 7;
+        var totalSlots = Math.ceil((emptyStart + days.length) / 7) * 7;
+
+        var html = '';
+        for (var k = 0; k < totalSlots; k++) {
+          if (k < emptyStart || k >= emptyStart + days.length) {
+            html += '<div class="al-cell is-empty"></div>';
+            continue;
+          }
+          var sDay = k - emptyStart + 1;
+          var l = days[k - emptyStart];
+          var dow = (l.jd + 1) % 7;
+          var isToday = (sDay === today.day && mm === today.month && yy === today.year);
+          var isSelected = (sDay === state.selected.day && mm === state.selected.month && yy === state.selected.year);
+          var lHol = AmLich.checkHolidayLunar(l.day, l.month);
+          var sHol = AmLich.checkHolidaySolar(sDay, mm);
+          var dayNotes = getNotesForDay(sDay, mm, yy, l);
+
+          var cellCls = 'al-cell';
+          if (isToday) cellCls += ' is-today';
+          else if (l.day === 1 && l.month === 1) cellCls += ' is-tet';
+          else if (lHol) cellCls += ' is-leam';
+          else if (sHol) cellCls += ' is-leduong';
+          if (isSelected) cellCls += ' is-selected';
+
+          var solarCls = 'al-cell-solar' + (dow === 0 ? ' is-sun' : dow === 6 ? ' is-sat' : '');
+          var isMung1OrRam = (l.day === 1 || l.day === 15);
+          var lunarLabel = (sDay === 1 || l.day === 1)
+            ? l.day + '/' + l.month + (l.leap === 1 ? 'N' : '')
+            : String(l.day);
+
+          var noteNames = dayNotes.map(function (n) { return n.title; }).join(', ');
+          var title = [sHol, lHol, noteNames].filter(Boolean).join(' · ') || AmLich.getDayName(l);
+
+          var dotsHtml = '';
+          if (isMung1OrRam || dayNotes.length) {
+            dotsHtml = '<span class="al-cell-dots">' +
+              (dayNotes.length ? '<span class="al-cell-note-dot"></span>' : '') +
+              (isMung1OrRam ? '<span class="al-cell-dot"></span>' : '') +
+              '</span>';
+          }
+
+          html += '<div class="' + cellCls + '" data-day="' + sDay + '" title="' + esc(title) + '">';
+          html += '  <div class="' + solarCls + '"><span>' + sDay + '</span>' + dotsHtml + '</div>';
+          html += '  <div class="al-cell-lunar' + (l.day === 1 || l.leap === 1 ? ' is-special' : '') + '">' + lunarLabel + '</div>';
+          html += '</div>';
+        }
+
+        var grid = document.getElementById('al-days-grid');
+        grid.innerHTML = html;
+        grid.querySelectorAll('.al-cell[data-day]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            selectDate(parseInt(el.getAttribute('data-day'), 10), state.viewMonth, state.viewYear);
+          });
+        });
+      }
+
+      function selectDate(d, m, y) {
+        state.selected = { day: d, month: m, year: y };
+        state.viewMonth = m;
+        state.viewYear = y;
+        renderDayCard();
+        renderMonthGrid();
+        syncHash();
+      }
+
+      document.getElementById('al-prev-month').addEventListener('click', function () {
+        if (state.viewMonth > 1) state.viewMonth--;
+        else { state.viewMonth = 12; state.viewYear--; }
+        renderMonthGrid();
+      });
+      document.getElementById('al-next-month').addEventListener('click', function () {
+        if (state.viewMonth < 12) state.viewMonth++;
+        else { state.viewMonth = 1; state.viewYear++; }
+        renderMonthGrid();
+      });
+      document.getElementById('al-prev-year').addEventListener('click', function () {
+        state.viewYear--;
+        renderMonthGrid();
+      });
+      document.getElementById('al-next-year').addEventListener('click', function () {
+        state.viewYear++;
+        renderMonthGrid();
+      });
+
+      function goToday() {
+        state.yearViewYear = today.year;
+        selectDate(today.day, today.month, today.year);
+        if (state.activeTab === 'year') renderYearView(true);
+        if (state.activeTab !== 'month' && state.activeTab !== 'year') switchTab('month');
+      }
+      document.getElementById('al-go-today').addEventListener('click', goToday);
+
+      // ---- Keyboard Navigation ----
+      document.addEventListener('keydown', function (e) {
+        var tag = e.target && e.target.tagName;
+        if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+        if (e.key === 't' || e.key === 'T') {
+          e.preventDefault();
+          goToday();
+          return;
+        }
+        if (state.activeTab !== 'month') return;
+
+        var delta = 0;
+        if (e.key === 'ArrowLeft') delta = -1;
+        else if (e.key === 'ArrowRight') delta = 1;
+        else if (e.key === 'ArrowUp') delta = -7;
+        else if (e.key === 'ArrowDown') delta = 7;
+
+        if (delta !== 0) {
+          e.preventDefault();
+          var jd = AmLich.jdFromDate(state.selected.day, state.selected.month, state.selected.year) + delta;
+          var next = AmLich.jdToDate(jd);
+          selectDate(next[0], next[1], next[2]);
+        }
+      });
+
+      // ---- Year View (with render cache) ----
+      function renderYearView(force) {
+        var yy = state.yearViewYear;
+        if (!force && state.renderedYear === yy) return;
+        state.renderedYear = yy;
+
+        document.getElementById('al-year-heading').textContent = 'Năm ' + AmLich.getYearCanChi(yy) + ' ' + yy;
+        document.getElementById('al-year-input').value = yy;
+
+        var html = '';
+        for (var mm = 1; mm <= 12; mm++) {
+          var days = AmLich.getMonth(mm, yy, TZ);
+          var emptyStart = (days[0].jd + 1) % 7;
+          html += '<div class="al-mini-month">';
+          html += '  <div class="al-mini-month-head" data-mm="' + mm + '">Tháng ' + mm + '/' + yy + '</div>';
+          html += '  <div class="al-mini-grid">';
+          for (var w = 0; w < 7; w++) {
+            html += '<div class="al-mini-wd">' + AmLich.DAYNAMES[w] + '</div>';
+          }
+          for (var e = 0; e < emptyStart; e++) {
+            html += '<div></div>';
+          }
+          for (var d = 0; d < days.length; d++) {
+            var sDay = d + 1;
+            var l = days[d];
+            var dow = (l.jd + 1) % 7;
+            var isT = (sDay === today.day && mm === today.month && yy === today.year);
+            var cls = 'al-mini-cell' + (isT ? ' is-today' : '') + (dow === 0 ? ' is-sun' : dow === 6 ? ' is-sat' : '');
+            html += '<div class="' + cls + '" data-mm="' + mm + '" data-dd="' + sDay + '">' +
+              sDay + '<span class="mini-l">' + l.day + '</span></div>';
+          }
+          html += '  </div></div>';
+        }
+        var container = document.getElementById('al-year-months');
+        container.innerHTML = html;
+
+        container.querySelectorAll('.al-mini-month-head').forEach(function (head) {
+          head.addEventListener('click', function () {
+            state.viewMonth = parseInt(head.getAttribute('data-mm'), 10);
+            state.viewYear = yy;
+            renderMonthGrid();
+            switchTab('month');
+          });
+        });
+
+        container.querySelectorAll('.al-mini-cell').forEach(function (cell) {
+          cell.addEventListener('click', function () {
+            var m = parseInt(cell.getAttribute('data-mm'), 10);
+            var d = parseInt(cell.getAttribute('data-dd'), 10);
+            selectDate(d, m, yy);
+            switchTab('month');
+          });
+        });
+      }
+
+      document.getElementById('al-year-prev').addEventListener('click', function () {
+        state.yearViewYear--;
+        renderYearView(true);
+      });
+      document.getElementById('al-year-next').addEventListener('click', function () {
+        state.yearViewYear++;
+        renderYearView(true);
+      });
+      document.getElementById('al-year-jump').addEventListener('click', function () {
+        var val = parseInt(document.getElementById('al-year-input').value, 10);
+        if (!isNaN(val)) {
+          state.yearViewYear = val;
+          renderYearView(true);
+        }
+      });
+
+      // ---- Converter ----
+      function initConverter() {
+        var todayLunar = AmLich.getLunarDate(today.day, today.month, today.year, TZ);
+        document.getElementById('c-s-day').value = today.day;
+        document.getElementById('c-s-month').value = today.month;
+        document.getElementById('c-s-year').value = today.year;
+
+        document.getElementById('c-l-day').value = todayLunar.day;
+        document.getElementById('c-l-month').value = todayLunar.month;
+        document.getElementById('c-l-year').value = todayLunar.year;
+        document.getElementById('c-l-leap').checked = todayLunar.leap === 1;
+
+        function convertS2L() {
+          var d = parseInt(document.getElementById('c-s-day').value, 10);
+          var m = parseInt(document.getElementById('c-s-month').value, 10);
+          var y = parseInt(document.getElementById('c-s-year').value, 10);
+          if (!d || !m || isNaN(y)) return;
+          var l = AmLich.getLunarDate(d, m, y, TZ);
+          var info = AmLich.buildDayInfo(l, d, m, y, TZ);
+          var leapTxt = l.leap === 1 ? ' nhuận' : '';
+          document.getElementById('c-s-result').innerHTML =
+            '<strong>' + esc(info.dayOfWeek) + ', ' + d + '/' + m + '/' + y + '</strong><br>' +
+            'Âm lịch: <strong>' + l.day + '/' + l.month + leapTxt + '/' + l.year + '</strong> (' + esc(info.canChi.year) + ')<br>' +
+            'Ngày ' + esc(info.canChi.day) + ', tháng ' + esc(info.canChi.month) + ' · Tiết ' + esc(info.tietKhi) +
+            (info.holiday ? '<br><span style="color:var(--al-sunday)">' + esc(info.holiday) + '</span>' : '');
+        }
+
+        function convertL2S() {
+          var d = parseInt(document.getElementById('c-l-day').value, 10);
+          var m = parseInt(document.getElementById('c-l-month').value, 10);
+          var y = parseInt(document.getElementById('c-l-year').value, 10);
+          var leap = document.getElementById('c-l-leap').checked ? 1 : 0;
+          if (!d || !m || isNaN(y)) return;
+          var s = AmLich.getSolarDate(d, m, y, leap, TZ);
+          var out = document.getElementById('c-l-result');
+          if (!s[0]) {
+            out.innerHTML = '<span style="color:var(--al-sunday)">Năm ' + y + ' không có tháng ' + m + ' nhuận.</span>';
+            return;
+          }
+          var l = AmLich.getLunarDate(s[0], s[1], s[2], TZ);
+          var info = AmLich.buildDayInfo(l, s[0], s[1], s[2], TZ);
+          out.innerHTML =
+            'Dương lịch: <strong>' + esc(info.dayOfWeek) + ', ' + s[0] + '/' + s[1] + '/' + s[2] + '</strong><br>' +
+            'Ngày ' + esc(info.canChi.day) + ', tháng ' + esc(info.canChi.month) + ' · Tiết ' + esc(info.tietKhi) +
+            (info.holiday ? '<br><span style="color:var(--al-sunday)">' + esc(info.holiday) + '</span>' : '');
+        }
+
+        document.getElementById('c-s-btn').addEventListener('click', convertS2L);
+        document.getElementById('c-l-btn').addEventListener('click', convertL2S);
+        convertS2L();
+        convertL2S();
+      }
+
+      // ---- Backup & Restore (Export / Import JSON) ----
+      var backupStatusEl = document.getElementById('al-backup-status');
+      function showBackupStatus(msg, isError) {
+        backupStatusEl.textContent = msg;
+        backupStatusEl.classList.toggle('is-error', !!isError);
+        backupStatusEl.style.display = 'block';
+      }
+
+      document.getElementById('al-export-notes').addEventListener('click', function () {
+        if (!notesCache.length) {
+          showBackupStatus('Chưa có nhắc việc nào để xuất.', true);
+          return;
+        }
+        var payload = {
+          app: 'AmLichVN',
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          notes: notesCache
+        };
+        var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'amlich-nhac-viec-' + today.year + '-' + pad2(today.month) + '-' + pad2(today.day) + '.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showBackupStatus('Đã xuất ' + notesCache.length + ' nhắc việc ra file JSON.', false);
+      });
+
+      var importFileEl = document.getElementById('al-import-file');
+      document.getElementById('al-import-notes').addEventListener('click', function () {
+        importFileEl.value = '';
+        importFileEl.click();
+      });
+
+      importFileEl.addEventListener('change', function () {
+        var file = importFileEl.files && importFileEl.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var parsed = JSON.parse(String(reader.result));
+            var list = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.notes) ? parsed.notes : null);
+            if (!list) throw new Error('Invalid format');
+
+            var existingKeys = {};
+            notesCache.forEach(function (n) {
+              existingKeys[n.title + '|' + n.mode + '|' + n.day + '|' + n.month + '|' + n.year + '|' + (n.leap ? 1 : 0) + '|' + !!n.repeatYearly] = true;
+            });
+
+            var added = 0;
+            list.forEach(function (item) {
+              if (!item || typeof item.title !== 'string' || !item.day || !item.month) return;
+              var norm = {
+                id: String(item.id || (Date.now() + '-' + Math.random().toString(36).slice(2, 6))),
+                title: item.title.trim().slice(0, 120),
+                mode: item.mode === 'solar' ? 'solar' : 'lunar',
+                day: parseInt(item.day, 10),
+                month: parseInt(item.month, 10),
+                year: parseInt(item.year || today.year, 10),
+                leap: item.leap ? 1 : 0,
+                repeatYearly: !!item.repeatYearly
+              };
+              if (!norm.title) return;
+              var key = norm.title + '|' + norm.mode + '|' + norm.day + '|' + norm.month + '|' + norm.year + '|' + norm.leap + '|' + norm.repeatYearly;
+              if (!existingKeys[key]) {
+                existingKeys[key] = true;
+                notesCache.push(norm);
+                added++;
+              }
+            });
+
+            saveNotes(notesCache);
+            renderDayCard();
+            renderMonthGrid();
+            renderHolidays();
+            showBackupStatus('Đã nhập thêm ' + added + ' nhắc việc mới (bỏ qua mục trùng).', false);
+          } catch (err) {
+            showBackupStatus('File JSON không hợp lệ. Vui lòng chọn đúng file đã xuất.', true);
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      // ---- Upcoming Holidays & Saved Notes ----
+      function renderHolidays() {
+        var myListEl = document.getElementById('al-my-notes-list');
+        if (notesCache.length) {
+          myListEl.className = 'al-holidays-list';
+          var todayJd = AmLich.jdFromDate(today.day, today.month, today.year);
+          var todayLunar = AmLich.getLunarDate(today.day, today.month, today.year, TZ);
+          var myHtml = '';
+          for (var i = 0; i < notesCache.length; i++) {
+            var n = notesCache[i];
+            var targetSolar;
+            if (n.mode === 'lunar') {
+              var ly = n.repeatYearly ? todayLunar.year : n.year;
+              targetSolar = AmLich.getSolarDate(n.day, n.month, ly, n.leap ? 1 : 0, TZ);
+              if (n.repeatYearly && targetSolar[0] && AmLich.jdFromDate(targetSolar[0], targetSolar[1], targetSolar[2]) < todayJd) {
+                targetSolar = AmLich.getSolarDate(n.day, n.month, ly + 1, n.leap ? 1 : 0, TZ);
+              }
+            } else {
+              var sy = n.repeatYearly ? today.year : n.year;
+              if (n.repeatYearly && AmLich.jdFromDate(n.day, n.month, sy) < todayJd) sy += 1;
+              targetSolar = [n.day, n.month, sy];
+            }
+            var dateDesc = n.day + '/' + n.month + (n.repeatYearly ? '' : '/' + n.year) + (n.mode === 'lunar' ? (n.leap ? 'N ÂL' : ' ÂL') : ' DL') +
+              (n.repeatYearly ? ' (Hằng năm)' : '');
+            var daysLeft = targetSolar[0] ? (AmLich.jdFromDate(targetSolar[0], targetSolar[1], targetSolar[2]) - todayJd) : null;
+            var badge = daysLeft === 0 ? 'Hôm nay' : (daysLeft !== null && daysLeft > 0 ? 'Còn ' + daysLeft + ' ngày' : (daysLeft !== null ? 'Đã qua' : ''));
+
+            myHtml += '<div class="al-holiday-item" data-s="' + targetSolar.join(',') + '">';
+            myHtml += '  <div><div class="al-holiday-name">' + esc(n.title) + '</div><div class="al-holiday-dates">' + esc(dateDesc) + '</div></div>';
+            myHtml += '  <div style="display:flex;align-items:center;gap:6px">';
+            if (badge) myHtml += '<span class="al-countdown">' + badge + '</span>';
+            myHtml += '    <button type="button" class="al-note-del" data-del-list-note="' + esc(n.id) + '" aria-label="Xóa">&times;</button>';
+            myHtml += '  </div>';
+            myHtml += '</div>';
+          }
+          myListEl.innerHTML = myHtml;
+          myListEl.querySelectorAll('[data-del-list-note]').forEach(function (btn) {
+            btn.addEventListener('click', function (e) {
+              e.stopPropagation();
+              deleteNote(btn.getAttribute('data-del-list-note'));
+            });
+          });
+          myListEl.querySelectorAll('.al-holiday-item').forEach(function (card) {
+            card.addEventListener('click', function () {
+              var p = card.getAttribute('data-s').split(',');
+              var d = parseInt(p[0], 10), m = parseInt(p[1], 10), y = parseInt(p[2], 10);
+              if (d && m) {
+                selectDate(d, m, y);
+                switchTab('month');
+              }
+            });
+          });
+        } else {
+          myListEl.className = 'al-empty-notes';
+          myListEl.textContent = 'Chưa có nhắc việc cá nhân nào. Bạn có thể thêm trực tiếp ở tờ lịch ngày hoặc bấm "Nhập JSON" để khôi phục từ bản sao lưu.';
+        }
+
+        var list = AmLich.getUpcomingHolidays(today.day, today.month, today.year, TZ);
+        var html = '';
+        for (var j = 0; j < list.length; j++) {
+          var item = list[j];
+          var hBadge = item.daysLeft === 0 ? 'Hôm nay' : 'Còn ' + item.daysLeft + ' ngày';
+          var dateStr = item.solar[0] + '/' + item.solar[1] + '/' + item.solar[2] + ' DL';
+          if (item.lunar) {
+            dateStr = item.lunar[0] + '/' + item.lunar[1] + ' ÂL (' + dateStr + ')';
+          }
+          html += '<div class="al-holiday-item" data-s="' + item.solar.join(',') + '">';
+          html += '  <div><div class="al-holiday-name">' + esc(item.name) + '</div><div class="al-holiday-dates">' + esc(dateStr) + '</div></div>';
+          html += '  <span class="al-countdown">' + hBadge + '</span>';
+          html += '</div>';
+        }
+        var el = document.getElementById('al-holidays-list');
+        el.innerHTML = html;
+        el.querySelectorAll('.al-holiday-item').forEach(function (card) {
+          card.addEventListener('click', function () {
+            var p = card.getAttribute('data-s').split(',');
+            selectDate(parseInt(p[0], 10), parseInt(p[1], 10), parseInt(p[2], 10));
+            switchTab('month');
+          });
+        });
+      }
+
+      // Initial render
+      var startYear = 2026;
+      var yearRange = today.year > startYear ? startYear + '-' + today.year : String(startYear);
+      document.getElementById('al-copyright').textContent = '© ' + yearRange + ' shylenien. All rights reserved. · Âm Lịch Việt Nam';
+
+      restoreFromHash();
+      renderWeekdays();
+      renderDayCard();
+      renderMonthGrid();
+      initConverter();
+      if (state.activeTab !== 'month') {
+        switchTab(state.activeTab, true);
+      }
+      syncHash();
+    })();
+  </script>
+</body>
+
+</html>

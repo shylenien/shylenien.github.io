@@ -1,0 +1,881 @@
+:root {
+  --al-bg: #f1f5f9;
+  --al-surface: #ffffff;
+  --al-surface-alt: #f8fafc;
+  --al-surface-tint: #eef6fb;
+  --al-border: #e2e8f0;
+  --al-text: #0f172a;
+  --al-text-muted: #475569;
+  --al-primary: #0284c7;
+  --al-primary-dark: #0369a1;
+  --al-primary-soft: #e0f2fe;
+  --al-lunar-green: #15803d;
+  --al-today-bg: #fef3c7;
+  --al-today-border: #f59e0b;
+  --al-tet-bg: #fee2e2;
+  --al-leam-bg: #e0f2fe;
+  --al-leduong-bg: #dcfce7;
+  --al-sunday: #dc2626;
+  --al-saturday: #2563eb;
+  --al-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+  --al-radius: 14px;
+}
+
+[data-theme="dark"] {
+  --al-bg: #0b1120;
+  --al-surface: #1e293b;
+  --al-surface-alt: #162032;
+  --al-surface-tint: #172a45;
+  --al-border: #334155;
+  --al-text: #f1f5f9;
+  --al-text-muted: #94a3b8;
+  --al-primary: #38bdf8;
+  --al-primary-dark: #0284c7;
+  --al-primary-soft: rgba(56, 189, 248, 0.15);
+  --al-lunar-green: #4ade80;
+  --al-today-bg: rgba(245, 158, 11, 0.22);
+  --al-today-border: #fbbf24;
+  --al-tet-bg: rgba(239, 68, 68, 0.22);
+  --al-leam-bg: rgba(56, 189, 248, 0.18);
+  --al-leduong-bg: rgba(34, 197, 94, 0.18);
+  --al-sunday: #f87171;
+  --al-saturday: #60a5fa;
+  --al-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+
+/* ---- Modern App Shell (Single-Page UI) ---- */
+.al-body {
+  margin: 0;
+  padding: 20px 16px 40px;
+  background-color: var(--al-bg);
+  color: var(--al-text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.al-app {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.al-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.al-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.al-logo {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  box-shadow: 0 3px 10px rgba(2, 132, 199, 0.25);
+}
+
+.al-brand h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--al-text);
+}
+
+.al-backup-status {
+  padding: 0 20px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--al-lunar-green);
+}
+
+.al-backup-status.is-error {
+  color: var(--al-sunday);
+}
+
+.al-empty-notes {
+  padding: 14px 20px 18px;
+  font-size: 13px;
+  color: var(--al-text-muted);
+}
+
+.al-footer {
+  margin-top: 24px;
+  padding-top: 14px;
+  border-top: 1px solid var(--al-border);
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--al-text-muted);
+}
+
+.al-today-banner {
+  font-size: 13.5px;
+  color: var(--al-text-muted);
+  margin-top: 2px;
+}
+
+.al-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.al-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 9px;
+  border: 1px solid var(--al-border);
+  background: var(--al-surface);
+  color: var(--al-text);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.al-btn:hover {
+  border-color: var(--al-primary);
+  color: var(--al-primary);
+}
+
+.al-btn-primary {
+  background: var(--al-primary);
+  border-color: var(--al-primary);
+  color: #fff;
+}
+
+[data-theme="dark"] .al-btn-primary {
+  color: #0b1120;
+}
+
+.al-btn-primary:hover {
+  background: var(--al-primary-dark);
+  border-color: var(--al-primary-dark);
+  color: #fff;
+}
+
+.al-tabs {
+  display: inline-flex;
+  background: var(--al-surface);
+  border: 1px solid var(--al-border);
+  border-radius: 12px;
+  padding: 4px;
+  gap: 4px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+.al-tab {
+  border: none;
+  background: transparent;
+  color: var(--al-text-muted);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.al-tab:hover {
+  color: var(--al-text);
+}
+
+.al-tab.is-active {
+  background: var(--al-primary);
+  color: #fff;
+}
+
+[data-theme="dark"] .al-tab.is-active {
+  color: #0b1120;
+}
+
+.al-panel {
+  display: none;
+}
+
+.al-panel.is-active {
+  display: block;
+}
+
+.al-card {
+  background: var(--al-surface);
+  border: 1px solid var(--al-border);
+  border-radius: var(--al-radius);
+  box-shadow: var(--al-shadow);
+  overflow: hidden;
+}
+
+/* ---- Split Layout: Day Card + Month Grid ---- */
+.al-split {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .al-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.al-day-card-head {
+  background: linear-gradient(135deg, var(--al-primary), var(--al-primary-dark));
+  color: #fff;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+[data-theme="dark"] .al-day-card-head {
+  color: #0b1120;
+}
+
+.al-day-hero {
+  text-align: center;
+  padding: 20px 16px 14px;
+  border-bottom: 1px solid var(--al-border);
+  background: var(--al-surface-tint);
+}
+
+.al-day-solar-num {
+  font-size: 84px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--al-primary);
+  letter-spacing: -0.03em;
+}
+
+.al-day-dow {
+  margin-top: 6px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--al-text);
+}
+
+.al-day-holiday-badge {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--al-tet-bg);
+  color: var(--al-sunday);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.al-day-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--al-border);
+}
+
+.al-lunar-box {
+  text-align: center;
+  padding: 10px 8px;
+  border-radius: 10px;
+  background: var(--al-surface-alt);
+  border: 1px solid var(--al-border);
+}
+
+.al-lunar-box .al-lunar-month {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--al-text-muted);
+}
+
+.al-lunar-box .al-lunar-num {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--al-lunar-green);
+  margin: 4px 0;
+}
+
+.al-lunar-box .al-lunar-year {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--al-text);
+}
+
+.al-canchi-list {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  font-size: 12.5px;
+  color: var(--al-text-muted);
+}
+
+.al-canchi-list strong {
+  color: var(--al-text);
+}
+
+.al-hoangdao-box {
+  padding: 12px 18px 16px;
+  font-size: 12.5px;
+  color: var(--al-text-muted);
+}
+
+.al-hoangdao-box strong {
+  color: var(--al-text);
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* ---- Month Grid ---- */
+.al-month-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--al-border);
+  gap: 10px;
+}
+
+.al-month-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--al-text);
+}
+
+.al-nav-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.al-icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--al-border);
+  background: var(--al-surface-alt);
+  color: var(--al-text);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.al-icon-btn:hover {
+  border-color: var(--al-primary);
+  color: var(--al-primary);
+}
+
+.al-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background: var(--al-surface-alt);
+  border-bottom: 1px solid var(--al-border);
+}
+
+.al-weekday {
+  text-align: center;
+  padding: 9px 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--al-text-muted);
+  text-transform: uppercase;
+}
+
+.al-weekday.is-sun { color: var(--al-sunday); }
+.al-weekday.is-sat { color: var(--al-saturday); }
+
+.al-days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.al-cell {
+  min-height: 70px;
+  padding: 8px;
+  border-right: 1px solid var(--al-border);
+  border-bottom: 1px solid var(--al-border);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  transition: background-color 0.12s ease;
+  background: var(--al-surface);
+}
+
+.al-cell:nth-child(7n) {
+  border-right: none;
+}
+
+.al-cell.is-empty {
+  background: var(--al-surface-alt);
+  cursor: default;
+}
+
+.al-cell:not(.is-empty):hover {
+  background: var(--al-primary-soft);
+}
+
+.al-cell.is-today {
+  background: var(--al-today-bg);
+}
+
+.al-cell.is-tet {
+  background: var(--al-tet-bg);
+}
+
+.al-cell.is-leam {
+  background: var(--al-leam-bg);
+}
+
+.al-cell.is-leduong {
+  background: var(--al-leduong-bg);
+}
+
+.al-cell.is-selected {
+  box-shadow: inset 0 0 0 2px var(--al-primary);
+  z-index: 1;
+}
+
+.al-cell-solar {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--al-text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.al-cell-solar.is-sun { color: var(--al-sunday); }
+.al-cell-solar.is-sat { color: var(--al-saturday); }
+
+.al-cell-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--al-sunday);
+  flex-shrink: 0;
+}
+
+.al-cell-lunar {
+  font-size: 11.5px;
+  text-align: right;
+  color: var(--al-text-muted);
+  font-weight: 500;
+}
+
+.al-cell-lunar.is-special {
+  color: var(--al-primary);
+  font-weight: 700;
+}
+
+.al-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 12px 18px;
+  font-size: 12px;
+  color: var(--al-text-muted);
+  background: var(--al-surface-alt);
+}
+
+.al-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.al-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1px solid var(--al-border);
+  display: inline-block;
+}
+
+/* ---- Year View ---- */
+.al-year-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--al-border);
+}
+
+.al-year-heading {
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.al-year-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.al-input {
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--al-border);
+  background: var(--al-surface-alt);
+  color: var(--al-text);
+  font-size: 13.5px;
+  font-family: inherit;
+}
+
+.al-year-months {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+  gap: 16px;
+  padding: 18px;
+}
+
+.al-mini-month {
+  border: 1px solid var(--al-border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--al-surface-alt);
+}
+
+.al-mini-month-head {
+  background: var(--al-primary);
+  color: #fff;
+  padding: 7px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+}
+
+[data-theme="dark"] .al-mini-month-head {
+  color: #0b1120;
+}
+
+.al-mini-month-head:hover {
+  background: var(--al-primary-dark);
+  color: #fff;
+}
+
+.al-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  font-size: 11px;
+}
+
+.al-mini-wd {
+  text-align: center;
+  padding: 4px 2px;
+  font-weight: 700;
+  color: var(--al-text-muted);
+  border-bottom: 1px solid var(--al-border);
+}
+
+.al-mini-cell {
+  text-align: center;
+  padding: 4px 2px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.al-mini-cell:hover {
+  background: var(--al-primary-soft);
+}
+
+.al-mini-cell.is-today {
+  background: var(--al-today-bg);
+  font-weight: 800;
+}
+
+.al-mini-cell.is-sun { color: var(--al-sunday); }
+.al-mini-cell.is-sat { color: var(--al-saturday); }
+.al-mini-cell .mini-l { display: block; font-size: 9.5px; color: var(--al-text-muted); }
+
+/* ---- Converter & Holidays ---- */
+.al-converter-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+@media (max-width: 760px) {
+  .al-converter-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.al-converter-box {
+  padding: 20px;
+}
+
+.al-converter-box h2 {
+  margin: 0 0 14px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.al-form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.al-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--al-text-muted);
+  flex: 1;
+  min-width: 72px;
+}
+
+.al-convert-result {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--al-surface-alt);
+  border: 1px solid var(--al-border);
+  font-size: 13.5px;
+}
+
+.al-holidays-list {
+  padding: 16px 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.al-holiday-item {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--al-border);
+  background: var(--al-surface-alt);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.al-holiday-item:hover {
+  border-color: var(--al-primary);
+}
+
+.al-holiday-name {
+  font-weight: 700;
+  font-size: 13.5px;
+}
+
+.al-holiday-dates {
+  font-size: 12px;
+  color: var(--al-text-muted);
+  margin-top: 2px;
+}
+
+.al-countdown {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--al-primary-soft);
+  color: var(--al-primary);
+  white-space: nowrap;
+}
+
+/* ---- Quick Month/Year Picker ---- */
+.al-picker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.al-picker-select,
+.al-picker-year {
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--al-border);
+  background: var(--al-surface-alt);
+  color: var(--al-text);
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.al-picker-year {
+  width: 76px;
+  text-align: center;
+  cursor: text;
+}
+
+/* ---- Note Dots & Personal Reminders ---- */
+.al-cell-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.al-cell-note-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #8b5cf6;
+  flex-shrink: 0;
+}
+
+.al-notes-section {
+  padding: 12px 18px 16px;
+  border-top: 1px solid var(--al-border);
+  background: var(--al-surface-alt);
+}
+
+.al-notes-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--al-text);
+}
+
+.al-note-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.al-note-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--al-surface);
+  border: 1px solid var(--al-border);
+  font-size: 12.5px;
+}
+
+.al-note-tag {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  margin-right: 6px;
+  background: rgba(139, 92, 246, 0.14);
+  color: #7c3aed;
+}
+
+[data-theme="dark"] .al-note-tag {
+  color: #c4b5fd;
+}
+
+.al-note-del {
+  background: transparent;
+  border: none;
+  color: var(--al-text-muted);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.al-note-del:hover {
+  color: var(--al-sunday);
+}
+
+.al-note-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.al-note-form-opts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--al-text-muted);
+}
+
+.al-note-form-opts label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.al-btn-sm {
+  padding: 5px 10px;
+  font-size: 12px;
+  border-radius: 7px;
+}
+
+/* ---- Legacy jQuery Plugin Classes (backward compatible) ---- */
+.amlich {
+  border-collapse: collapse;
+  font-size: 14px;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background-color: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  border-radius: 6px;
+  overflow: hidden;
+  max-width: 100%;
+}
+
+.calendar { font-size: 12px; border-collapse: collapse; }
+.calendar td { background-color: #eef4f8; }
+.calendar-wrapper-cell { padding: 0; }
+.calendar-month {
+  background-color: #1e8cbe !important;
+  color: #fff;
+  padding: 8px 6px;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 14px !important;
+  text-align: center;
+}
+.amlich .ngaytuan { text-align: center; color: #333; background-color: #e2e8f0; padding: 5px 3px; width: 14.286%; font-size: 11px; font-weight: 700; }
+.amlich .ngaytrong { padding: 4px 3px; width: 14.286%; background-color: #fafafa; border-bottom: 1px solid #eee; }
+.amlich .ngaythang, .amlich .homnay, .amlich .tet, .amlich .leam, .amlich .leduong { cursor: pointer; border-bottom: 1px solid #eee; padding: 4px 3px; width: 14.286%; }
+.amlich .homnay { background-color: #fde68a; color: #1f2937; }
+.amlich .tet { background-color: #fee2e2; }
+.amlich .leam { background-color: #e0f2fe; }
+.amlich .leduong { background-color: #dcfce7; }
+.amlich .amlich-selected { box-shadow: inset 0 0 0 2px #1e8cbe; }
+.amlich .am { text-align: right; font-size: 75%; color: #6b5e2b; }
+.amlich .am2 { text-align: right; font-size: 75%; color: #2563eb; font-weight: 700; }
+.amlich .t2t6 { text-align: left; color: #374151; font-weight: 700; }
+.amlich .t7 { font-weight: 700; text-align: left; color: #2563eb; }
+.amlich .cn { font-weight: 700; text-align: left; color: #dc2626; }

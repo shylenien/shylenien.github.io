@@ -1,0 +1,47 @@
+name: "CI"
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+
+      - name: Verify blog index and JS syntax
+        run: |
+          node -e "
+          const fs = require('fs');
+          const posts = JSON.parse(fs.readFileSync('blog/posts.json', 'utf8'));
+          for (const p of posts) {
+            if (!fs.existsSync('blog/posts/' + p.file)) throw new Error('Missing post: ' + p.file);
+          }
+          const jsFiles = [
+            'assets/js/site.js',
+            'assets/js/blog.js',
+            'projects/periodic-table/app.js',
+            'projects/lunar-new-year/js/app.js',
+            'projects/lunar-new-year/js/main.js',
+            'projects/new-year/js/app.js',
+            'projects/new-year/js/fireworks.js',
+            'projects/amlichvn/js/jquery.amlich.js',
+            'projects/amlichvn/js/jquery.amlich.min.js'
+          ];
+          for (const f of jsFiles) {
+            new Function(fs.readFileSync(f, 'utf8'));
+          }
+          console.log('Verified', posts.length, 'blog post(s) and', jsFiles.length, 'JS files.');
+          "
+
+      - name: Run AmLichVN tests
+        run: node projects/amlichvn/tests/test_amlich.js

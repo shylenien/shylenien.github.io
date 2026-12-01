@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Periodic Table of Chemical Elements — shylenien</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/logo.svg" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <a class="back-link" href="../index.html">&larr; Projects</a>
+        <div class="title-wrap">
+          <h1 id="page-title">Periodic Table of Elements</h1>
+          <p id="page-subtitle">Interactive chemistry explorer &middot; press <code>/</code> to search, click any element for orbitals &amp; configuration.</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="search-box">
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Name, symbol, or #..."
+            aria-label="Search elements by name, symbol, or atomic number"
+            autocomplete="off"
+          />
+          <button id="search-clear" class="search-clear" type="button" aria-label="Clear search">&times;</button>
+        </div>
+        <button id="lang-toggle" class="pill-btn" type="button" aria-label="Switch language">VI / EN</button>
+        <button id="theme-toggle" class="pill-btn" type="button" aria-label="Toggle light or dark theme"></button>
+      </div>
+    </header>
+
+    <section class="filter-strip" aria-label="Quick filters">
+      <div class="filter-group" id="block-filters" role="group" aria-label="Filter by orbital block">
+        <span class="filter-label" id="lbl-block">Block:</span>
+        <button type="button" class="chip" data-block="s" aria-pressed="false">s</button>
+        <button type="button" class="chip" data-block="p" aria-pressed="false">p</button>
+        <button type="button" class="chip" data-block="d" aria-pressed="false">d</button>
+        <button type="button" class="chip" data-block="f" aria-pressed="false">f</button>
+      </div>
+      <div class="filter-group" id="state-filters" role="group" aria-label="Filter by standard state">
+        <span class="filter-label" id="lbl-state">State (25&deg;C):</span>
+        <button type="button" class="chip" data-state="solid" aria-pressed="false">Solid</button>
+        <button type="button" class="chip" data-state="liquid" aria-pressed="false">Liquid</button>
+        <button type="button" class="chip" data-state="gas" aria-pressed="false">Gas</button>
+      </div>
+      <div class="filter-meta">
+        <span id="match-count">118 / 118</span>
+        <button id="reset-all" class="chip chip-reset" type="button" hidden>Reset</button>
+      </div>
+    </section>
+
+    <main class="table-scroll">
+      <section id="periodic-table" class="periodic-table" aria-label="Periodic Table of Chemical Elements">
+        <div class="key" role="group" aria-label="Filter by element category">
+          <div id="key-list" class="key-list"></div>
+        </div>
+        <button class="placeholder lanthanoid" style="grid-column: 3; grid-row: 6" type="button" data-filter="lanthanoid" aria-label="Filter Lanthanoids (57-71)">57&ndash;71</button>
+        <button class="placeholder actinoid" style="grid-column: 3; grid-row: 7" type="button" data-filter="actinoid" aria-label="Filter Actinoids (89-103)">89&ndash;103</button>
+        <div class="gap" aria-hidden="true"></div>
+      </section>
+    </main>
+
+    <footer class="pt-footer">
+      <span>&copy; <span id="pt-year">2026</span> <strong>shylenien</strong>. All rights reserved.</span>
+      <span class="footer-note" id="footer-note">IUPAC Standard Atomic Weights &middot; Built by shylenien</span>
+    </footer>
+  </div>
+
+  <div id="element-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-name">
+    <div id="modal-panel" class="modal-panel">
+      <div class="modal-top">
+        <div class="modal-nav">
+          <button id="modal-prev" class="nav-arrow" type="button" aria-label="Previous element">&larr;</button>
+          <span id="modal-pos" class="modal-pos">1 / 118</span>
+          <button id="modal-next" class="nav-arrow" type="button" aria-label="Next element">&rarr;</button>
+        </div>
+        <button id="modal-close" class="modal-close" type="button" aria-label="Close element details">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div id="modal-card" class="modal-card">
+          <div id="modal-model" class="model" aria-hidden="true"></div>
+          <span id="modal-number" class="modal-number"></span>
+          <span id="modal-block-badge" class="modal-block-badge"></span>
+          <div id="modal-symbol" class="modal-symbol"></div>
+          <div id="modal-name" class="modal-name"></div>
+          <div id="modal-category" class="modal-category"></div>
+          <div id="modal-mass" class="modal-mass"></div>
+        </div>
+
+        <div class="modal-specs">
+          <div class="spec-item spec-wide">
+            <span class="spec-label" id="spec-lbl-config">Electron Configuration</span>
+            <code class="spec-value" id="spec-config"></code>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label" id="spec-lbl-group">Group / Period</span>
+            <span class="spec-value" id="spec-group-period"></span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label" id="spec-lbl-state">Standard State</span>
+            <span class="spec-value" id="spec-state"></span>
+          </div>
+          <div class="spec-item spec-wide">
+            <span class="spec-label" id="spec-lbl-shells">Electrons per Shell</span>
+            <span class="spec-value" id="spec-shells"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

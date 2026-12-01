@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog — shylenien</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/logo.svg" />
+  <link rel="stylesheet" href="../assets/css/site.css" />
+</head>
+<body data-base="../" data-section="blog">
+  <header id="site-header"></header>
+
+  <main class="container">
+    <section class="hero" style="margin-bottom: 24px;">
+      <h1 data-i18n="blog.title">Blog</h1>
+      <p data-i18n="blog.desc">Notes, write-ups, and experiments.</p>
+    </section>
+
+    <div class="filter-bar">
+      <input
+        id="blog-search"
+        class="input"
+        type="search"
+        placeholder="Search posts..."
+        data-i18n-placeholder="blog.search"
+        aria-label="Search blog posts"
+      />
+      <div id="tag-filters" class="tags" style="margin-top: 0;"></div>
+    </div>
+
+    <ul id="post-list" class="post-list"></ul>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../assets/js/site.js"></script>
+  <script src="../assets/js/blog.js"></script>
+</body>
+</html>

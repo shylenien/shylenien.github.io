@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <!-- Deep obsidian squircle background -->
+    <linearGradient id="badge-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#182235" />
+      <stop offset="55%" stop-color="#0f1522" />
+      <stop offset="100%" stop-color="#090d14" />
+    </linearGradient>
+
+    <!-- Subtle metallic rim -->
+    <linearGradient id="rim-grad" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8cb4ff" stop-opacity="0.65" />
+      <stop offset="50%" stop-color="#2c3b55" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#3aefb6" stop-opacity="0.6" />
+    </linearGradient>
+
+    <!-- Ambient core glow -->
+    <radialGradient id="core-glow" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#759fff" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#759fff" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Sculpted S ribbon gradient -->
+    <linearGradient id="s-grad" x1="12" y1="16" x2="34" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#a6c8ff" />
+      <stop offset="50%" stop-color="#759fff" />
+      <stop offset="100%" stop-color="#4e73df" />
+    </linearGradient>
+
+    <!-- Sculpted N ribbon gradient -->
+    <linearGradient id="n-grad" x1="30" y1="16" x2="52" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#58f5c8" />
+      <stop offset="100%" stop-color="#1ec997" />
+    </linearGradient>
+
+    <!-- Soft drop shadow for depth -->
+    <filter id="monogram-shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#000000" flood-opacity="0.55" />
+    </filter>
+  </defs>
+
+  <!-- Base badge -->
+  <rect x="2.5" y="2.5" width="59" height="59" rx="16.5" fill="url(#badge-bg)" stroke="url(#rim-grad)" stroke-width="1.8" />
+  <rect x="4" y="4" width="56" height="56" rx="15" fill="url(#core-glow)" />
+
+  <!-- Subtle diagonal tech grid accent -->
+  <path d="M12 52L52 12" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1" />
+
+  <g filter="url(#monogram-shadow)">
+    <!-- Sculpted S (bold geometric ribbon) -->
+    <path
+      d="M29.5 18H20.8C16.4 18 13.5 20.6 13.5 24.4C13.5 28 16 30.1 20.4 31.2L24.2 32.1C26.7 32.7 27.8 33.6 27.8 35.1C27.8 36.8 26.3 37.9 23.8 37.9H14.5C13.9 37.9 13.5 38.3 13.5 38.9V42.8C13.5 44.6 14.9 46 16.7 46H24.6C29.4 46 32.5 43.3 32.5 39.1C32.5 35.3 29.9 33.1 25.1 31.9L21.4 31C19 30.4 18 29.6 18 28.2C18 26.6 19.4 25.6 21.8 25.6H29.5C30.1 25.6 30.5 25.2 30.5 24.6V19C30.5 18.4 30.1 18 29.5 18Z"
+      fill="url(#s-grad)"
+    />
+
+    <!-- Sculpted N (bold geometric ribbon with crisp diagonal) -->
+    <path
+      d="M35.5 19C35.5 18.4 35.9 18 36.5 18H39.8C40.5 18 41.1 18.4 41.5 19L46.5 28.2V19C46.5 18.4 46.9 18 47.5 18H50C50.6 18 51 18.4 51 19V45C51 45.6 50.6 46 50 46H46.7C46 46 45.4 45.6 45 45L40 35.8V45C40 45.6 39.6 46 39 46H36.5C35.9 46 35.5 45.6 35.5 45V19Z"
+      fill="url(#n-grad)"
+    />
+  </g>
+
+  <!-- Signature 4-point star spark -->
+  <path
+    d="M49.5 10.5L50.4 12.6L52.5 13.5L50.4 14.4L49.5 16.5L48.6 14.4L46.5 13.5L48.6 12.6L49.5 10.5Z"
+    fill="#a6c8ff"
+  />
+</svg>

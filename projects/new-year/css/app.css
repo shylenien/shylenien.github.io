@@ -1,0 +1,258 @@
+:root {
+    --txt-color: #fff;
+    --bg-fallback: #060918;
+    --timer-box-bg: rgba(28, 36, 81, 0.72);
+    --timer-box-txt-bg: rgba(8, 83, 145, 0.85);
+    --timer-border: rgba(255, 255, 255, 0.14);
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: hidden;
+    background-color: var(--bg-fallback);
+    color: var(--txt-color);
+    font-family: 'Poppins', sans-serif;
+}
+
+.fireworks-container {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-position: bottom left;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.fireworks-container::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(6, 9, 24, 0.45) 0%,
+        rgba(6, 9, 24, 0.25) 50%,
+        rgba(6, 9, 24, 0.6) 100%
+    );
+    pointer-events: none;
+    z-index: 0;
+}
+
+.fireworks-container canvas {
+    position: relative;
+    z-index: 1;
+    display: block;
+    cursor: crosshair;
+}
+
+.content-wrapper {
+    z-index: 99;
+    position: relative;
+    min-height: 100vh;
+    min-height: 100dvh;
+    width: 100%;
+    padding: 1.25rem 1.25rem 4.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    pointer-events: none;
+}
+
+.brand-logo {
+    width: clamp(2.5rem, 6vh, 4.25rem);
+    height: clamp(2.5rem, 6vh, 4.25rem);
+    margin-bottom: clamp(0.25rem, 1vh, 0.65rem);
+    filter: drop-shadow(0 4px 18px rgba(255, 209, 102, 0.35));
+    user-select: none;
+}
+
+.header {
+    font-size: clamp(1rem, min(2.6vw, 3.2vh), 2.25rem);
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6);
+}
+
+.year {
+    font-size: clamp(3.5rem, min(14vw, 18vh), 10rem);
+    font-weight: 900;
+    line-height: 1;
+    margin: 0.08em 0 0.22em;
+    text-shadow: 0 6px 32px rgba(0, 0, 0, 0.55);
+}
+
+.celebrating .year {
+    animation: celebrate-glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes celebrate-glow {
+    from {
+        text-shadow: 0 6px 32px rgba(255, 209, 102, 0.45);
+    }
+    to {
+        text-shadow: 0 6px 48px rgba(255, 209, 102, 0.9), 0 0 24px rgba(255, 255, 255, 0.6);
+    }
+}
+
+.timer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: clamp(0.65rem, 2.5vw, 2.25rem);
+}
+
+.timer-box {
+    min-width: clamp(4.75rem, 12vw, 8.75rem);
+    background-color: var(--timer-box-bg);
+    border: 1px solid var(--timer-border);
+    border-radius: 14px;
+    overflow: hidden;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.timer-box__count {
+    padding: clamp(0.65rem, 1.8vh, 1.25rem) clamp(0.75rem, 2vw, 1.5rem);
+    display: grid;
+    place-items: center;
+}
+
+.timer-box__count > span {
+    font-size: clamp(1.85rem, min(5.5vw, 7vh), 4rem);
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.timer-box__text {
+    display: grid;
+    place-items: center;
+    background-color: var(--timer-box-txt-bg);
+    padding: clamp(0.4rem, 1vh, 0.6rem) 0.5rem;
+    font-size: clamp(0.75rem, 1.4vw, 1.1rem);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+}
+
+.controls {
+    position: fixed;
+    bottom: 0.9rem;
+    left: 1rem;
+    right: 1rem;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem;
+}
+
+.year-progress {
+    margin-top: clamp(0.75rem, 2.2vh, 1.75rem);
+    width: min(100%, 32rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.year-progress__track {
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+.year-progress__fill {
+    height: 100%;
+    width: 0%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #085391, #38bdf8, #ffd166);
+    transition: width 0.6s ease;
+}
+
+.year-progress__label {
+    font-size: clamp(0.75rem, 1.4vw, 0.9rem);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.8);
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+}
+
+.hint-text {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.72);
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+    margin-right: 0.25rem;
+}
+
+.control-btn {
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--txt-color);
+    background: rgba(28, 36, 81, 0.78);
+    border: 1px solid var(--timer-border);
+    border-radius: 999px;
+    padding: 0.42rem 0.8rem;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.control-btn:hover {
+    background: rgba(8, 83, 145, 0.9);
+}
+
+.control-btn[aria-pressed='true'] {
+    border-color: rgba(255, 209, 102, 0.55);
+}
+
+.control-btn:active {
+    transform: scale(0.97);
+}
+
+.control-btn:focus-visible {
+    outline: 2px solid #ffd166;
+    outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+    .hint-text {
+        display: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .content-wrapper {
+        padding-bottom: 6rem;
+    }
+
+    .controls {
+        bottom: 0.75rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .celebrating .year {
+        animation: none;
+    }
+}

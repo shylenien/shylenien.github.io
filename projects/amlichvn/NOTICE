@@ -1,0 +1,23 @@
+AmLichVN - Copyright & Licensing Notice
+========================================
+
+Copyright (c) 2026 Hung Pham
+
+1. Primary Project License (PolyForm Noncommercial 1.0.0):
+   This project as a whole is licensed under the PolyForm Noncommercial
+   License 1.0.0 (see LICENSE). Personal, educational, and non-commercial use,
+   modification, and redistribution are permitted. Commercial use requires
+   explicit permission from the copyright holder.
+
+2. Open-Source Copyleft Option for Original UI/Web Components (AGPL-3.0-or-later):
+   The original web application UI, styles, and branding created for this
+   project (index.html, css/jquery.amlich.css, assets/logo.svg) may
+   alternatively be used under the GNU Affero General Public License v3.0 or
+   later (https://www.gnu.org/licenses/agpl-3.0.html), which requires any
+   modified or network-hosted derivative work to disclose its full source code
+   under the same license.
+
+3. Algorithm Attribution:
+   The Vietnamese Lunar Calendar computation is based on the astronomical
+   algorithm by Ho Ngoc Duc, applying astronomical formulas from Jean Meeus's
+   "Astronomical Algorithms" (Chapters 25 and 49).

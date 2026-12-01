@@ -1,0 +1,10 @@
+[
+  {
+    "slug": "hello-world",
+    "title": "Hello World: Static Blog with Markdown",
+    "date": "2026-12-01",
+    "tags": ["meta", "github-pages"],
+    "summary": "How this zero-build Markdown blog works on GitHub Pages.",
+    "file": "hello-world.md"
+  }
+]
