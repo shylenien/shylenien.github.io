@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="bgBoy" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a5d8ff"/>
+      <stop offset="100%" stop-color="#748ffc"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" fill="url(#bgBoy)"/>
+  <!-- Shoulders -->
+  <path d="M40 200 C40 155 70 140 100 140 C130 140 160 155 160 200 Z" fill="#3b5bdb"/>
+  <!-- Neck -->
+  <rect x="85" y="118" width="30" height="30" rx="10" fill="#ffd8b8"/>
+  <!-- Face -->
+  <circle cx="100" cy="88" r="40" fill="#ffe3cc"/>
+  <!-- Hair -->
+  <path d="M58 84 C58 46 80 34 105 36 C132 38 144 58 142 84 C138 68 124 58 100 60 C78 62 64 70 58 84 Z" fill="#2b2d42"/>
+  <!-- Eyes -->
+  <circle cx="84" cy="90" r="4.5" fill="#2b2d42"/>
+  <circle cx="116" cy="90" r="4.5" fill="#2b2d42"/>
+  <!-- Blush -->
+  <ellipse cx="75" cy="100" rx="6" ry="3.5" fill="#ff8787" opacity="0.5"/>
+  <ellipse cx="125" cy="100" rx="6" ry="3.5" fill="#ff8787" opacity="0.5"/>
+  <!-- Smile -->
+  <path d="M88 105 Q100 116 112 105" fill="none" stroke="#d9480f" stroke-width="3" stroke-linecap="round"/>
+</svg>

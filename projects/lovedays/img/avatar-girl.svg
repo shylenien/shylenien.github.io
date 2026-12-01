@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="bgGirl" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffc9de"/>
+      <stop offset="100%" stop-color="#f783ac"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" fill="url(#bgGirl)"/>
+  <!-- Back Hair -->
+  <path d="M52 85 C48 135 55 170 68 185 L132 185 C145 170 152 135 148 85 C145 45 125 32 100 32 C75 32 55 45 52 85 Z" fill="#3d2c2e"/>
+  <!-- Shoulders -->
+  <path d="M44 200 C44 158 72 142 100 142 C128 142 156 158 156 200 Z" fill="#e64980"/>
+  <!-- Neck -->
+  <rect x="86" y="118" width="28" height="28" rx="10" fill="#ffd8b8"/>
+  <!-- Face -->
+  <circle cx="100" cy="88" r="38" fill="#ffe8d6"/>
+  <!-- Front Bangs -->
+  <path d="M62 84 C64 52 82 40 100 40 C118 40 136 52 138 84 C128 66 114 60 100 64 C86 60 72 66 62 84 Z" fill="#3d2c2e"/>
+  <!-- Eyes -->
+  <circle cx="85" cy="90" r="4.5" fill="#2b2d42"/>
+  <circle cx="115" cy="90" r="4.5" fill="#2b2d42"/>
+  <!-- Blush -->
+  <ellipse cx="75" cy="100" rx="6.5" ry="3.5" fill="#ff6b6b" opacity="0.5"/>
+  <ellipse cx="125" cy="100" rx="6.5" ry="3.5" fill="#ff6b6b" opacity="0.5"/>
+  <!-- Smile -->
+  <path d="M90 105 Q100 114 110 105" fill="none" stroke="#c92a2a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Hairpin -->
+  <circle cx="126" cy="64" r="5" fill="#ffd43b"/>
+</svg>

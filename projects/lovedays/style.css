@@ -1,0 +1,933 @@
+:root {
+  --primary-color: #ec407a;
+  --primary-hover: #d81b60;
+  --heart-color: #e91e63;
+  --accent-pink: #ff80ab;
+  --bg-gradient: linear-gradient(135deg, #ffeef4 0%, #f7e8ff 50%, #e8f0fe 100%);
+  --card-bg: rgba(255, 255, 255, 0.72);
+  --card-border: rgba(255, 255, 255, 0.9);
+  --text-main: #374151;
+  --text-muted: #6b7280;
+  --time-box-bg: rgba(255, 255, 255, 0.75);
+  --shadow-sm: 0 4px 14px rgba(236, 64, 122, 0.08);
+  --shadow-md: 0 10px 25px rgba(236, 64, 122, 0.15);
+  --shadow-lg: 0 14px 35px rgba(236, 64, 122, 0.22);
+  --progress-track: rgba(0, 0, 0, 0.08);
+}
+
+/* ==========================================================
+   CHẾ ĐỘ ĐÊM LÃNG MẠN (NIGHT STARRY MODE)
+   ========================================================== */
+body.night-mode {
+  --primary-color: #ff65a3;
+  --primary-hover: #ff4088;
+  --heart-color: #ff2a6d;
+  --accent-pink: #ff7597;
+  --bg-gradient: linear-gradient(135deg, #090a16 0%, #140e2b 50%, #230f33 100%);
+  --card-bg: rgba(26, 20, 48, 0.75);
+  --card-border: rgba(168, 85, 247, 0.25);
+  --text-main: #f9fafb;
+  --text-muted: #c4b5fd;
+  --time-box-bg: rgba(39, 29, 71, 0.8);
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 10px 28px rgba(168, 85, 247, 0.2);
+  --shadow-lg: 0 14px 40px rgba(236, 64, 122, 0.35);
+  --progress-track: rgba(255, 255, 255, 0.15);
+}
+
+body.night-mode .time-val {
+  color: #f3f4f6;
+  text-shadow: 0 0 10px rgba(255, 101, 163, 0.4);
+}
+
+body.night-mode .name {
+  color: #f9fafb;
+}
+
+body.night-mode .song-title {
+  color: #f3f4f6;
+}
+
+body.night-mode .anni-badge {
+  background: rgba(45, 27, 78, 0.85);
+  border-color: rgba(255, 101, 163, 0.5);
+}
+
+body.night-mode .anni-title {
+  color: #d8b4fe;
+}
+
+body.night-mode .heart-pulse {
+  filter: drop-shadow(0 0 15px rgba(255, 42, 109, 0.8));
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  min-height: 100vh;
+  width: 100%;
+}
+
+body {
+  font-family: "Quicksand", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--text-main);
+  background: var(--bg-gradient);
+  background-attachment: fixed;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow-x: hidden;
+  padding: 16px;
+  transition: background 0.6s ease, color 0.4s ease;
+}
+
+/* Background canvas hiệu ứng hạt sao / trái tim */
+#heart-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Thanh nút chuyển đổi giao diện Ngày/Đêm */
+.top-bar {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 6px;
+}
+
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 7px 16px;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.theme-toggle-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.theme-icon {
+  font-size: 1.1rem;
+  line-height: 1;
+  transition: transform 0.4s ease;
+}
+
+.theme-toggle-btn:hover .theme-icon {
+  transform: rotate(20deg) scale(1.15);
+}
+
+.icon-moon {
+  display: inline-block;
+}
+
+.icon-sun {
+  display: none;
+}
+
+body.night-mode .icon-sun {
+  display: inline-block;
+}
+
+body.night-mode .icon-moon {
+  display: none;
+}
+
+/* Container chính */
+#wrapper {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  margin: 0 auto;
+}
+
+/* Glassmorphism Card chung */
+.glass-card {
+  width: 100%;
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.4s ease, border-color 0.4s ease;
+}
+
+.glass-card:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+/* Header */
+.header {
+  text-align: center;
+}
+
+.title {
+  font-family: "Dancing Script", cursive;
+  font-size: 3.2rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  letter-spacing: 2px;
+  text-shadow: 0 2px 12px rgba(236, 64, 122, 0.3);
+  margin-bottom: 2px;
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Clock Card - Đồng hồ đếm ngày */
+#clock-card {
+  padding: 26px 20px;
+  text-align: center;
+}
+
+.days-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.days-number {
+  font-size: 3.8rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  line-height: 1.1;
+  font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 4px 18px rgba(236, 64, 122, 0.3);
+}
+
+.days-text {
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.time-units {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--time-box-bg);
+  padding: 10px 20px;
+  border-radius: 16px;
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--card-border);
+}
+
+.time-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 44px;
+}
+
+.time-val {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #1f2937;
+  font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.time-tag {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.colon {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-top: -10px;
+  animation: blinkColon 1s infinite;
+}
+
+@keyframes blinkColon {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* Quote Card - Trích dẫn tình yêu ngẫu nhiên */
+.quote-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  position: relative;
+  gap: 10px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.quote-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.quote-mark-left,
+.quote-mark-right {
+  font-family: "Dancing Script", Georgia, serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  line-height: 1;
+  opacity: 0.55;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.quote-mark-right {
+  margin-top: 6px;
+}
+
+.quote-content {
+  flex: 1;
+  text-align: center;
+  padding: 0 6px;
+  overflow: hidden;
+}
+
+.quote-text {
+  font-size: 0.96rem;
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--text-main);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  user-select: none;
+}
+
+.quote-text.quote-fade {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+.btn-refresh-quote {
+  background: rgba(236, 64, 122, 0.1);
+  border: none;
+  outline: none;
+  color: var(--primary-color);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.btn-refresh-quote:hover {
+  background: var(--primary-color);
+  color: #fff;
+  transform: rotate(180deg) scale(1.1);
+}
+
+.btn-refresh-quote.spin {
+  transform: rotate(360deg);
+}
+
+/* Info Section - Hai nhân vật */
+#info {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 26px 20px;
+}
+
+.person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  text-align: center;
+}
+
+.avatar-wrapper {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  padding: 4px;
+  background: linear-gradient(135deg, #ff80ab, #ec407a, #ba68c8);
+  box-shadow: 0 8px 20px rgba(236, 64, 122, 0.28);
+  margin-bottom: 12px;
+  transition: transform 0.3s ease;
+}
+
+.avatar-wrapper:hover {
+  transform: scale(1.06);
+}
+
+.avt {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  background-color: #fff;
+  border: 3px solid #fff;
+}
+
+.name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 4px;
+}
+
+.born {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+#heart-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+  min-width: 110px;
+}
+
+.heart-pulse {
+  font-size: 42px;
+  color: var(--heart-color);
+  display: inline-block;
+  cursor: pointer;
+  filter: drop-shadow(0 4px 12px rgba(233, 30, 99, 0.45));
+  animation: heartbeat 1.4s ease-in-out infinite;
+  user-select: none;
+  transition: transform 0.2s ease;
+}
+
+.heart-pulse:hover {
+  transform: scale(1.25);
+}
+
+@keyframes heartbeat {
+  0% { transform: scale(1); }
+  14% { transform: scale(1.24); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.15); }
+  70% { transform: scale(1); }
+  100% { transform: scale(1); }
+}
+
+.anni-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 8px;
+  background: rgba(255, 238, 243, 0.85);
+  border: 1px dashed rgba(236, 64, 122, 0.4);
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+
+.anni-title {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.anni-date {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  letter-spacing: 0.5px;
+}
+
+/* ==========================================================
+   CỘT MỐC TIẾP THEO (MILESTONE COUNTDOWN)
+   ========================================================== */
+#milestone-card {
+  padding: 18px 20px;
+}
+
+.milestone-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.milestone-icon {
+  font-size: 1.1rem;
+}
+
+.milestone-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.milestone-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.milestone-item {
+  background: var(--time-box-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 12px 6px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.03);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.milestone-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(236, 64, 122, 0.15);
+}
+
+.ms-badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  background: rgba(236, 64, 122, 0.1);
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-bottom: 2px;
+  white-space: nowrap;
+}
+
+body.night-mode .ms-badge {
+  background: rgba(255, 101, 163, 0.2);
+  color: #ff7597;
+}
+
+.ms-name {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.ms-days {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  line-height: 1.1;
+  font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums;
+  margin-top: 2px;
+}
+
+.ms-days small {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-left: 2px;
+}
+
+/* ==========================================================
+   MUSIC PLAYER NÂNG CẤP (PROGRESS & VISUALIZER)
+   ========================================================== */
+#music-player {
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.music-top-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.disc-wrapper {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1f2937, #374151);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  flex-shrink: 0;
+  border: 2px solid #fff;
+  transition: transform 0.2s ease;
+}
+
+.disc-inner {
+  font-size: 1.15rem;
+  color: #fff;
+  user-select: none;
+}
+
+.disc-playing {
+  animation: spinDisc 4s linear infinite;
+}
+
+@keyframes spinDisc {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.music-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 3px;
+}
+
+.song-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.song-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Hiệu ứng sóng âm thanh (Audio Visualizer) */
+.audio-visualizer {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 14px;
+}
+
+.audio-visualizer .bar {
+  width: 3px;
+  height: 4px;
+  background-color: var(--primary-color);
+  border-radius: 3px;
+  transition: height 0.2s ease, opacity 0.2s ease;
+  opacity: 0.4;
+}
+
+.audio-visualizer.playing .bar {
+  opacity: 1;
+  animation: equalize 1s ease-in-out infinite alternate;
+}
+
+.audio-visualizer.playing .bar-1 { animation-duration: 0.8s; height: 12px; }
+.audio-visualizer.playing .bar-2 { animation-duration: 0.6s; height: 14px; animation-delay: 0.15s; }
+.audio-visualizer.playing .bar-3 { animation-duration: 0.9s; height: 10px; animation-delay: 0.3s; }
+.audio-visualizer.playing .bar-4 { animation-duration: 0.7s; height: 13px; animation-delay: 0.1s; }
+.audio-visualizer.playing .bar-5 { animation-duration: 0.85s; height: 9px; animation-delay: 0.25s; }
+
+@keyframes equalize {
+  0% { height: 3px; }
+  100% { height: 14px; }
+}
+
+.song-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1f2937;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.music-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.btn-ctrl {
+  background: rgba(236, 64, 122, 0.12);
+  border: none;
+  outline: none;
+  color: var(--primary-color);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-ctrl:hover {
+  background: var(--primary-color);
+  color: #fff;
+  transform: scale(1.08);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Thanh tua nhạc (Progress Timeline Bar) */
+.music-progress-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.time-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums;
+  min-width: 36px;
+}
+
+#current-time {
+  text-align: right;
+}
+
+.progress-bar-container {
+  flex: 1;
+  padding: 8px 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.progress-track {
+  width: 100%;
+  height: 5px;
+  background-color: var(--progress-track);
+  border-radius: 10px;
+  position: relative;
+  overflow: visible;
+  transition: height 0.2s ease;
+}
+
+.progress-bar-container:hover .progress-track {
+  height: 7px;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-pink), var(--primary-color));
+  border-radius: 10px;
+  transition: width 0.1s linear;
+}
+
+.progress-thumb {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  width: 12px;
+  height: 12px;
+  background-color: #fff;
+  border: 2px solid var(--primary-color);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, left 0.1s linear;
+  pointer-events: none;
+}
+
+.progress-bar-container:hover .progress-thumb {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Audio Tip */
+.audio-tip {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  background: var(--card-bg);
+  padding: 6px 14px;
+  border-radius: 20px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--card-border);
+  opacity: 0.85;
+  transition: opacity 0.5s ease;
+  text-align: center;
+}
+
+.audio-tip.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  margin-top: 6px;
+  padding-bottom: 12px;
+}
+
+.love-msg {
+  font-family: "Dancing Script", cursive;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 4px;
+}
+
+.copyright {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Responsive - Màn hình điện thoại */
+@media (max-width: 580px) {
+  #wrapper {
+    gap: 16px;
+  }
+
+  .title {
+    font-size: 2.6rem;
+  }
+
+  .subtitle {
+    font-size: 0.85rem;
+  }
+
+  .days-number {
+    font-size: 3.2rem;
+  }
+
+  .time-val {
+    font-size: 1.35rem;
+  }
+
+  .avatar-wrapper {
+    width: 95px;
+    height: 95px;
+  }
+
+  .name {
+    font-size: 0.92rem;
+  }
+
+  .born {
+    font-size: 0.78rem;
+  }
+
+  .heart-pulse {
+    font-size: 32px;
+  }
+
+  #heart-center {
+    min-width: 80px;
+    padding: 0 4px;
+  }
+
+  .anni-date {
+    font-size: 0.78rem;
+  }
+
+  #music-player {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .disc-wrapper {
+    width: 42px;
+    height: 42px;
+  }
+
+  .song-title {
+    font-size: 0.85rem;
+  }
+
+  .btn-ctrl {
+    width: 34px;
+    height: 34px;
+  }
+
+  .quote-card {
+    padding: 10px 14px;
+    gap: 6px;
+  }
+
+  .quote-text {
+    font-size: 0.88rem;
+  }
+
+  .quote-mark-left,
+  .quote-mark-right {
+    font-size: 1.8rem;
+  }
+
+  .milestone-grid {
+    gap: 8px;
+  }
+
+  .milestone-item {
+    padding: 10px 4px;
+  }
+
+  .ms-name {
+    font-size: 0.78rem;
+  }
+
+  .ms-days {
+    font-size: 1.15rem;
+  }
+}

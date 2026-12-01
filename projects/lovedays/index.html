@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minh Khôi & Khánh Linh - Love Together</title>
+  
+  <!-- SEO & Social Meta -->
+  <meta name="description" content="Đếm ngày yêu của Minh Khôi và Khánh Linh - Love Days Counter">
+  <meta property="og:title" content="Minh Khôi & Khánh Linh - Love Together">
+  <meta property="og:description" content="Hành trình tình yêu của chúng mình 💕">
+  <meta property="og:image" content="img/avatar-boy.svg">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" type="text/css" href="style.css" />
+  <link rel="shortcut icon" type="image/png" href="img/favicon/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="192x192" href="img/favicon/android-chrome-192x192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="img/favicon/android-chrome-512x512.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="img/favicon/favicon-16x16.png">
+  <link rel="manifest" href="img/favicon/site.webmanifest">
+</head>
+
+<body>
+  <!-- Canvas nền: Ban ngày (Trái tim bay), Ban đêm (Ngàn sao & Trái tim dạ quang & Sao băng) -->
+  <canvas id="heart-canvas"></canvas>
+
+  <!-- Nút chuyển đổi giao diện Ngày / Đêm Lãng Mạn -->
+  <div class="top-bar">
+    <a
+      href="../index.html"
+      style="font-size:0.82rem;color:inherit;text-decoration:none;background:rgba(255,255,255,0.14);padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.25);backdrop-filter:blur(6px);"
+    >&larr; Projects</a>
+    <button id="theme-toggle" class="theme-toggle-btn" type="button" aria-label="Chuyển chế độ Ngày / Đêm">
+      <span class="theme-icon icon-sun" title="Chế độ Ngày">☀️</span>
+      <span class="theme-icon icon-moon" title="Chế độ Đêm Lãng Mạn">🌙</span>
+      <span class="theme-text" id="theme-text">Đêm Lãng Mạn</span>
+    </button>
+  </div>
+
+  <div id="wrapper">
+    <header class="header">
+      <h1 class="title">LOVE DAYS</h1>
+      <p class="subtitle">Mỗi ngày bên em đều là một ngày hạnh phúc 💕</p>
+    </header>
+
+    <!-- Đồng hồ đếm thời gian yêu nhau -->
+    <div id="clock-card" class="glass-card">
+      <div class="days-container">
+        <span id="days-count" class="days-number">0</span>
+        <span class="days-text">NGÀY YÊU</span>
+      </div>
+      
+      <div class="time-units">
+        <div class="time-box">
+          <span id="hours-count" class="time-val">00</span>
+          <span class="time-tag">Giờ</span>
+        </div>
+        <span class="colon">:</span>
+        <div class="time-box">
+          <span id="minutes-count" class="time-val">00</span>
+          <span class="time-tag">Phút</span>
+        </div>
+        <span class="colon">:</span>
+        <div class="time-box">
+          <span id="seconds-count" class="time-val">00</span>
+          <span class="time-tag">Giây</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trích dẫn tình yêu ngẫu nhiên (Daily Sweet Quotes) -->
+    <div id="quote-card" class="glass-card quote-card" title="Nhấp vào để đổi lời yêu thương ✨">
+      <span class="quote-mark-left">“</span>
+      <div class="quote-content">
+        <p id="quote-text" class="quote-text">Gặp được em là điều may mắn và tuyệt vời nhất thanh xuân của anh 💕</p>
+      </div>
+      <span class="quote-mark-right">”</span>
+      <button id="btn-next-quote" class="btn-refresh-quote" type="button" aria-label="Đổi câu nói khác" title="Đổi câu nói khác">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 4 23 10 17 10"></polyline>
+          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Thông tin 2 người -->
+    <div id="info" class="glass-card">
+      <div class="person one">
+        <div class="avatar-wrapper">
+          <img id="boy-avatar" src="img/avatar-boy.svg" alt="Nguyễn Minh Khôi" class="avt" loading="lazy" />
+        </div>
+        <p id="boy-name" class="name">Nguyễn Minh Khôi</p>
+        <p id="boy-born" class="born">14.05.2000</p>
+      </div>
+
+      <div id="heart-center">
+        <div class="heart-pulse" title="Nhấp vào để gửi ngàn yêu thương">❤</div>
+        <div class="anni-badge">
+          <span class="anni-title">Bắt đầu từ</span>
+          <span id="anniversary-date" class="anni-date">14-02-2024</span>
+        </div>
+      </div>
+
+      <div class="person two">
+        <div class="avatar-wrapper">
+          <img id="girl-avatar" src="img/avatar-girl.svg" alt="Trần Khánh Linh" class="avt" loading="lazy" />
+        </div>
+        <p id="girl-name" class="name">Trần Khánh Linh</p>
+        <p id="girl-born" class="born">20.11.2002</p>
+      </div>
+    </div>
+
+    <!-- Cột mốc tiếp theo (Milestone Countdown) -->
+    <div id="milestone-card" class="glass-card">
+      <div class="milestone-header">
+        <span class="milestone-icon">🎯</span>
+        <span class="milestone-title">CỘT MỐC TIẾP THEO</span>
+      </div>
+      <div class="milestone-grid">
+        <!-- Mốc 1: Kỷ niệm tròn năm -->
+        <div class="milestone-item">
+          <div class="ms-badge">💍 Kỷ niệm</div>
+          <div class="ms-name" id="ms-anni-name">Tròn 3 năm</div>
+          <div class="ms-days"><span id="ms-anni-days">0</span> <small>ngày nữa</small></div>
+        </div>
+
+        <!-- Mốc 2: Sinh nhật bạn gái -->
+        <div class="milestone-item">
+          <div class="ms-badge">🎂 Sinh nhật Em</div>
+          <div class="ms-name" id="ms-bday-name">20 Thg 11</div>
+          <div class="ms-days"><span id="ms-bday-days">0</span> <small>ngày nữa</small></div>
+        </div>
+
+        <!-- Mốc 3: Cột mốc ngày yêu tròn -->
+        <div class="milestone-item">
+          <div class="ms-badge">💖 Cột mốc ngày</div>
+          <div class="ms-name" id="ms-round-name">1.500 ngày yêu</div>
+          <div class="ms-days"><span id="ms-round-days">0</span> <small>ngày nữa</small></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trình phát nhạc nâng cấp (Timeline Progress Bar + Sóng âm thanh Visualizer) -->
+    <div id="music-player" class="glass-card">
+      <div class="music-top-row">
+        <div class="disc-wrapper" id="music-disc" title="Bật/Tắt nhạc">
+          <div class="disc-inner">🎵</div>
+        </div>
+
+        <div class="music-info">
+          <div class="song-meta">
+            <span class="song-label">Đang phát</span>
+            <!-- Hiệu ứng sóng âm thanh Audio Visualizer -->
+            <div class="audio-visualizer" id="audio-visualizer">
+              <span class="bar bar-1"></span>
+              <span class="bar bar-2"></span>
+              <span class="bar bar-3"></span>
+              <span class="bar bar-4"></span>
+              <span class="bar bar-5"></span>
+            </div>
+          </div>
+          <span id="song-title" class="song-title">Đang tải nhạc...</span>
+        </div>
+
+        <div class="music-controls">
+          <button id="btn-toggle" class="btn-ctrl" type="button" aria-label="Phát / Dừng">
+            <svg id="icon-play" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            <svg id="icon-pause" class="hidden" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <rect x="6" y="4" width="4" height="16"></rect>
+              <rect x="14" y="4" width="4" height="16"></rect>
+            </svg>
+          </button>
+          <button id="btn-next" class="btn-ctrl" type="button" aria-label="Bài tiếp theo">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <polygon points="5 4 15 12 5 20 5 4"></polygon>
+              <line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Thanh tua nhạc (Progress Timeline) -->
+      <div class="music-progress-wrapper">
+        <span id="current-time" class="time-label">00:00</span>
+        <div class="progress-bar-container" id="progress-bar-container">
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+            <div class="progress-thumb" id="progress-thumb"></div>
+          </div>
+        </div>
+        <span id="duration-time" class="time-label">00:00</span>
+      </div>
+
+      <audio id="bg-audio" preload="auto"></audio>
+    </div>
+
+    <!-- Hướng dẫn bật âm thanh khi bị trình duyệt chặn autoplay -->
+    <div id="audio-tip" class="audio-tip">
+      <span>💡 Chạm bất kỳ đâu trên màn hình để bật nhạc lãng mạn</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p class="love-msg">Thank you for your love 💕</p>
+      <p class="copyright">&#169; <span id="copyright-year">2023</span> Made with ❤ by Minh Khoi.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

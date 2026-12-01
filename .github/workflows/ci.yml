@@ -35,7 +35,8 @@ jobs:
             'projects/new-year/js/app.js',
             'projects/new-year/js/fireworks.js',
             'projects/amlichvn/js/jquery.amlich.js',
-            'projects/amlichvn/js/jquery.amlich.min.js'
+            'projects/amlichvn/js/jquery.amlich.min.js',
+            'projects/lovedays/script.js'
           ];
           for (const f of jsFiles) {
             new Function(fs.readFileSync(f, 'utf8'));
