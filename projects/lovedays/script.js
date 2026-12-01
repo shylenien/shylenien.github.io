@@ -571,13 +571,13 @@ function createHeartBurst(x, y) {
 }
 
 /* ==========================================================
-   6. CẬP NHẬT NĂM BẢN QUYỀN TỰ ĐỘNG (2023 - NĂM HIỆN TẠI)
+   6. CẬP NHẬT NĂM BẢN QUYỀN TỰ ĐỘNG (2026 - NĂM HIỆN TẠI)
    ========================================================== */
 function initCopyrightYear() {
   const yearEl = document.getElementById("copyright-year");
   if (!yearEl) return;
   const currentYear = new Date().getFullYear();
-  yearEl.textContent = currentYear > 2023 ? `2023 - ${currentYear}` : "2023";
+  yearEl.textContent = currentYear > 2026 ? `2026 - ${currentYear}` : "2026";
 }
 
 /* ==========================================================
